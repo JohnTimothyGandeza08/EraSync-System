@@ -3,27 +3,238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ERASync Dashboard</title>
+    <title>ERASync - Dashboard</title>
     <link rel="stylesheet" href="style.css">
-    <style>body { visibility: hidden; }</style>
 </head>
-<body>
-    <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;">
-        <h1>ERASync</h1>
-        <p style="margin-bottom:5px;">User Dashboard</p>
-        <p id="welcome" style="margin-bottom:20px;"></p>
-        <button id="logout" class="google-btn" style="width:auto;padding:10px 30px;">Log out</button>
-    </div>
+<body class="user-page-body">
 
-    <script type="module">
-        import { protectPage, logout } from "./auth-common.js";
+    <!-- Top Navigation Bar -->
+    <header class="top-nav">
+        <!-- Left Side -->
+        <div class="nav-left">
+            <img src="logo.png" alt="Logo" class="nav-logo">
+            <h1 class="nav-brand">ERASync</h1>
+        </div>
 
-        protectPage(["user", "admin"], (user, role) => {
-            document.getElementById("welcome").textContent =
-                "Welcome, " + (user.displayName || user.email) + " (" + user.email + ")";
-        });
+                <!-- Center Links -->
+        <div class="nav-center">
+            <a href="userpage.html" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Profile
+            </a>
+            <span class="nav-divider">/</span>
+            <a href="dashboard.html" class="nav-link active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Dashboard
+            </a>
+            <span class="nav-divider">/</span>
+            <a href="#" class="nav-link"> <!-- We will create pre-order.html later -->
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                Pre-Order
+            </a>
+        </div>
 
-        document.getElementById("logout").addEventListener("click", logout);
+        <!-- RIGHT SIDE: Notification Bell & Avatar -->
+        <div class="nav-right">
+            <div class="notification-container">
+                <svg class="notification-icon" id="bellIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notif-badge"></span>
+
+                <div id="notifDropdown" class="notif-dropdown">
+                    <div class="notif-header">
+                        <h3>Notifications</h3>
+                    </div>
+                    <div class="notif-list">
+                        <a href="#" class="notif-item unread">
+                            <div class="notif-icon bg-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <div class="notif-content">
+                                <p><strong>Account Approved!</strong> Your ERASync account has been verified.</p>
+                                <span class="notif-time">2 mins ago</span>
+                            </div>
+                        </a>
+                    </div>
+                    <a href="notifications.html" class="notif-see-all">See All</a>
+                </div>
+            </div>
+
+            <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="user-avatar">
+        </div>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="dashboard-container">
+        
+        <!-- Search & Filter Bar -->
+        <div class="filter-bar">
+            <div class="search-box">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#a9b8a8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <input type="text" placeholder="Search uniform, PE gear, Pants...">
+            </div>
+            
+            <div class="filter-dropdowns">
+                <div class="filter-item">
+                    <label>Size:</label>
+                    <select>
+                        <option>All Sizes</option>
+                        <option>Small</option>
+                        <option>Medium</option>
+                        <option>Large</option>
+                    </select>
+                </div>
+                
+                <div class="filter-item">
+                    <label>Category:</label>
+                    <select>
+                        <option>Integrated School</option>
+                        <option>College</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="reset-btn">Reset</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid">
+            
+            <!-- Product Card 1 -->
+            <div class="product-card">
+                <div class="product-image bg-light">
+                    <!-- Replace src with your actual image path -->
+                    <img src="https://via.placeholder.com/150/ffffff/000000?text=Male+Uniform" alt="Male Uniform">
+                </div>
+                <div class="product-info">
+                    <h3>Male Uniform</h3>
+                    <p class="category">Category: Integrated School</p>
+                    <div class="price-row">
+                        <span class="label">Price:</span> <span class="price">₱ 240</span>
+                    </div>
+                    <div class="action-row">
+                        <div class="size-select">
+                            <span class="label">Size:</span>
+                            <select><option>S</option></select>
+                        </div>
+                    </div>
+                    <div class="stock-row">
+                        <span class="label">Available Stock:</span>
+                        <span class="stock-badge">123</span>
+                    </div>
+                    <button class="preorder-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        Pre-order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 2 -->
+            <div class="product-card">
+                <div class="product-image bg-light">
+                    <img src="https://via.placeholder.com/150/ffffff/000000?text=Female+Uniform" alt="Female Uniform">
+                </div>
+                <div class="product-info">
+                    <h3>Female Uniform</h3>
+                    <p class="category">Category: College</p>
+                    <div class="price-row">
+                        <span class="label">Price:</span> <span class="price">₱ 220</span>
+                    </div>
+                    <div class="action-row">
+                        <div class="size-select">
+                            <span class="label">Size:</span>
+                            <select><option>S</option></select>
+                        </div>
+                    </div>
+                    <div class="stock-row">
+                        <span class="label">Available Stock:</span>
+                        <span class="stock-badge">100</span>
+                    </div>
+                    <button class="preorder-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        Pre-order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 3 -->
+            <div class="product-card">
+                <div class="product-image bg-light">
+                    <img src="https://via.placeholder.com/150/1a2b5c/ffffff?text=PE+Uniform" alt="PE Uniform">
+                </div>
+                <div class="product-info">
+                    <h3>PE Uniform</h3>
+                    <p class="category">Category: College</p>
+                    <div class="price-row">
+                        <span class="label">Price:</span> <span class="price">₱ 300</span>
+                    </div>
+                    <div class="action-row">
+                        <div class="size-select">
+                            <span class="label">Size:</span>
+                            <select><option>S</option></select>
+                        </div>
+                    </div>
+                    <div class="stock-row">
+                        <span class="label">Available Stock:</span>
+                        <span class="stock-badge">148</span>
+                    </div>
+                    <button class="preorder-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        Pre-order
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Card 4 -->
+            <div class="product-card">
+                <div class="product-image bg-light">
+                    <img src="https://via.placeholder.com/150/1a2b5c/ffffff?text=Pants+Male" alt="Pants Male">
+                </div>
+                <div class="product-info">
+                    <h3>Pants Male</h3>
+                    <p class="category">Category: College</p>
+                    <div class="price-row">
+                        <span class="label">Price:</span> <span class="price">₱ 350</span>
+                    </div>
+                    <div class="action-row">
+                        <div class="size-select">
+                            <span class="label">Size:</span>
+                            <select><option>S</option></select>
+                        </div>
+                    </div>
+                    <div class="stock-row">
+                        <span class="label">Available Stock:</span>
+                        <span class="stock-badge">99</span>
+                    </div>
+                    <button class="preorder-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+                        Pre-order
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Notification Script -->
+    <script>
+        const bellIcon = document.getElementById('bellIcon');
+        const notifDropdown = document.getElementById('notifDropdown');
+
+        if (bellIcon && notifDropdown) {
+            bellIcon.addEventListener('click', (e) => {
+                e.stopPropagation(); 
+                notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
+            });
+
+            window.addEventListener('click', (e) => {
+                if (!notifDropdown.contains(e.target) && e.target !== bellIcon) {
+                    notifDropdown.style.display = 'none';
+                }
+            });
+        }
     </script>
 </body>
 </html>
