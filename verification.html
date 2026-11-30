@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERASync - Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="verify-body">
+
+    <!-- Back to Login Button -->
+    <a href="login.html" class="back-btn">
+        &larr; Back to Login
+    </a>
+
+    <div class="verify-wrapper">
+        <!-- Header -->
+        <div class="verify-header">
+            <img src="logo.png" alt="ERASync Logo" class="site-logo">
+            <h1>ERA Sync</h1>
+            <p>"Tracked in real time. Ready for you"</p>
+        </div>
+
+        <!-- Verification Card -->
+        <div class="verify-card">
+            <!-- Lock Icon -->
+            <div class="lock-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            </div>
+            
+            <h2>Verify your Identity</h2>
+            <p class="verify-subtext">We have dispatched a 6-digit authentication code to your registered academic email</p>
+            
+            <div class="email-display">
+                <span>Email:</span>
+                <strong>justine.llto@neu.edu.ph</strong>
+                <a href="#" class="change-link">Change</a>
+            </div>
+
+            <p class="enter-code-text">ENTER 6- DIGIT VERIFICATION CODE</p>
+
+            <!-- OTP Inputs -->
+            <div class="otp-container">
+                <input type="text" maxlength="1" class="otp-input" readonly>
+                <input type="text" maxlength="1" class="otp-input" readonly>
+                <input type="text" maxlength="1" class="otp-input" readonly>
+                <input type="text" maxlength="1" class="otp-input" readonly>
+                <input type="text" maxlength="1" class="otp-input" readonly>
+                <input type="text" maxlength="1" class="otp-input" readonly>
+            </div>
+
+            <div class="resend-row">
+                <span>Didn't receive the code?</span>
+                <a href="#" class="resend-link">RESEND CODE</a>
+            </div>
+
+            <!-- Static Continue Button -->
+            <button class="continue-btn" type="button">CONTINUE</button>
+        </div>
+    </div>
+
+</body>
+</html>

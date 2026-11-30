@@ -1,90 +1,112 @@
 body {
-    /* Forest Green and Sand Beige gradient */
-    background: linear-gradient(135deg, #D2B48C 100%);
+    /* Exact gradient from your screenshot */
+    background: linear-gradient(to bottom, #1A4314 0%, #D2B48C 16%, #D2B48C 88%, #1A4314 100%);
     overflow: hidden;
     font-family: sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }
 
 .wrapper {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 50px;
-    max-height: 100vh;
+    gap: 60px;
+    width: 100%;
+    max-width: 1100px;
+    padding: 20px;
 }
 
 h1 {
     color: #ffffff;
-    font-weight: bold;
-    font-size: large;
-    margin-top: 40px;
+    font-weight: 800;
+    font-size: 2rem;
+    margin-top: 0;        /* Removes the huge gap above the text */
+    margin-bottom: 5px;
+    text-align: center;
+    letter-spacing: 1px;  /* Gives the letters a bit of breathing room */
 }
 
 p {
-    color: #E6D5B8; /* Sand Beige text */
-    font-size: 0.9rem;
-    margin-bottom: 30px;
+    color: #E6D5B8;
+    font-size: 0.85rem;
+    margin-top: 0;
+    margin-bottom: 25px;
+    text-align: center;
+    font-style: italic;   /* Makes it italic like your target image */
 }
 
 /* --- GLASSMORPHISM FORM CARD --- */
 .form-card {
-    background-color: rgba(0, 0, 0, 0.35); /* Dark glass for contrast */
+    background-color: rgba(45, 60, 35, 0.85); /* Dark olive green glass */
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Light glass edge */
-    border-radius: 25px;
-    padding: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.1); /* Light glass edge */
+    border-radius: 30px;
+    padding: 35px 30px;
     width: 400px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    box-shadow: 0 8px 32px 0 rgba(21, 76, 255, 0.5);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
+/* --- TOGGLE BUTTONS (USER / ADMIN) --- */
 .toggle {
     display: flex;
     justify-content: center;
-    gap: 10px;
-    margin-bottom: 22px;
+    margin-bottom: 25px;
+    background-color: rgba(0, 0, 0, 0.4);
+    border-radius: 25px;
+    padding: 5px;
+    width: 100%;
 }
 
 .toggle button {
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Faint outline */   
-     padding: 8px 20px;
-  background-color: transparent; /* See-through when inactive */
-    color: #E6D5B8;
+    flex: 1;
+    border: none;
+    padding: 10px 0;
+    background-color: transparent; 
+    color: #A9A9A9;
+    font-weight: bold;
     cursor: pointer;
     border-radius: 20px;
-    transition: all  0.3s ease;
+    transition: all 0.3s ease;
 }
 
+/* User turns GREEN */
 .toggle button.active-user {
-    background-color: #22C55E; /* Bright Green */
+    background-color: #22C55E; 
     color: white;
-    box-shadow: 0 0 12px rgba(34, 197, 94, 0.8); /* Strong glow */
+    box-shadow: 0 0 10px rgba(34, 197, 94, 0.5); 
 }
 
-.toggle button.active-admin{
-   background-color: #3B82F6; /* Bright Electric Blue */
+/* Admin turns BLUE */
+.toggle button.active-admin {
+    background-color: #3B82F6; 
     color: white;
-    box-shadow: 0 0 12px rgba(59, 130, 246, 0.8); /* Strong glow */
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); 
 }
 
-
-/* --- GLASSY INPUTS --- */
+/* --- BLACK PILL INPUTS --- */
 input[type="text"], input[type="password"] {
     width: 100%;
-    background-color: rgba(26, 67, 20, 0.6); /* Deep forest green glass */
-    border: 1px solid rgba(210, 180, 140, 0.2);
-    border-radius: 20px;
-    padding: 12px 20px;
+    background-color: #000000; 
+    border: none;
+    border-radius: 25px;
+    padding: 15px 20px;
     color: white;
     margin-bottom: 15px;
     box-sizing: border-box;
+    font-size: 0.95rem;
+    outline: none;
 }
 
 ::placeholder {
-    color: rgba(230, 213, 184, 0.6); /* Faded beige */
+    color: rgba(255, 255, 255, 0.5);
 }
 
 .remember-row {
@@ -93,6 +115,7 @@ input[type="text"], input[type="password"] {
     align-items: center;
     width: 100%;
     margin-bottom: 20px;
+    padding: 0 5px;
 }
 
 .remember-left {
@@ -103,41 +126,47 @@ input[type="text"], input[type="password"] {
 
 label {
     color: #E6D5B8;
-    font-size: small;
+    font-size: 0.85rem;
     cursor: pointer;
 }
 
 .remember-row button {
-    background-color: #1A4314; /* Forest Green */
+    background-color: #000000; 
     color: white;
     border: none;
     border-radius: 20px;
     padding: 8px 25px;
+    font-weight: bold;
     cursor: pointer;
     transition: 0.3s ease;
 }
 
+/* --- DIVIDER --- */
 .divider {
     display: flex;
     align-items: center;
     width: 100%;
-    margin: 20px 0;
+    margin: 10px 0 20px 0;
+    color: #E6D5B8;
+    font-weight: bold;
+    font-size: 0.9rem;
 }
 
 .divider::before, .divider::after {
     content: "";
     flex: 1;
     height: 1px;
-    background-color: rgba(230, 213, 184, 0.3); /* Faint beige line */
-    margin: 0 10px;
+    background-color: rgba(230, 213, 184, 0.3);
+    margin: 0 15px;
 }
 
+/* --- GOOGLE BUTTON --- */
 .google-btn {
     border: none;
     width: 100%;
-    background-color: #000;
+    background-color: #000000;
     color: white;
-    border-radius: 20px;
+    border-radius: 25px;
     padding: 12px;
     display: flex;
     align-items: center;
@@ -145,15 +174,23 @@ label {
     gap: 10px;
     cursor: pointer;
     transition: 0.3s ease;
+    font-size: 0.9rem;
+    font-weight: 500;
 }
 
-/* --- LEFT SIDE --- */
+.google-btn img {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+}
+
+/* --- LEFT SIDE IMAGE --- */
 .left-side {
-    width: 400px;
-    height: 85vh;
-    border-radius: 20px;
+    width: 380px;
+    height: 80vh;
+    border-radius: 40px;
     overflow: hidden;
-    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Adds depth to the image */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5); 
 }
 
 .left-side img {
@@ -167,21 +204,599 @@ label {
     display: flex;
     flex-direction: column;
     align-items: center;
-}
-
-.google-btn img {
-    width: 20px;
-    height: 20px;
-    border-radius: 25%;
+    width: 400px;
 }
 
 /* --- HOVER EFFECTS --- */
-.google-btn:hover {
-    background-color: #D2B48C; /* Sand Beige */
-    color: #1A4314; /* Forest Green text */
+.google-btn:hover, .remember-row button:hover {
+    background-color: #1A4314; /* Deep Forest Green */
+    color: #D2B48C; /* Sand Beige text */
 }
 
-.remember-row button:hover {
-    background-color: #D2B48C; /* Sand Beige */
-    color: #1A4314; /* Forest Green text */
+/* Error message styling */
+#auth-error {
+    color: #ff6b6b !important; /* Soft red for errors */
+    font-size: 13px;
+    margin-top: 15px;
+    text-align: center;
+    margin-bottom: 0;
+}
+
+.site-logo {
+    width: 230px;          /* Much smaller, like your target image */
+    height: 150px;
+    object-fit: contain;
+    margin-bottom: 10px;  /* Tight space between logo and title */
+}
+
+/* =========================================
+   VERIFICATION PAGE STYLES
+   ========================================= */
+
+.verify-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+    overflow: hidden; /* Keeps it from scrolling */
+}
+
+/* Back Button */
+.back-btn {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background-color: rgba(230, 213, 184, 0.6);
+    color: #333;
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.back-btn:hover {
+    background-color: rgba(230, 213, 184, 0.9);
+}
+
+.verify-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 600px; /* Made it wider to match your target design */
+    transform: scale(0.9); /* Scales everything down slightly to fit the screen */
+}
+
+/* Header Section */
+.verify-header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Make the logo smaller to match the target image */
+.verify-header .site-logo {
+    width: px; 
+    height: 75px;
+    margin-bottom: 5px;
+}
+
+.verify-header h1 {
+    font-size: 1.5rem;
+    margin-bottom: 5px;
+    margin-top: 0;
+}
+
+.verify-header p {
+    font-size: 0.75rem;
+    margin-top: 0;
+    font-style: italic;
+    color: #E6D5B8;
+}
+
+/* Glass Card */
+.verify-card {
+    /* Darker, more visible glass effect */
+    background-color: rgba(140, 130, 90, 0.4); 
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    padding: 30px 40px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.lock-icon {
+    margin-bottom: 5px;
+}
+
+.verify-card h2 {
+    color: #a7f3d0; 
+    font-size: 1.3rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+
+.verify-subtext {
+    color: #ffffff;
+    font-size: 0.75rem;
+    margin-bottom: 20px;
+}
+
+.email-display {
+    font-size: 0.8rem;
+    color: #ffffff;
+    margin-bottom: 20px;
+}
+
+.email-display strong {
+    color: #4ade80; 
+    font-weight: normal;
+}
+
+.change-link {
+    color: #a7f3d0; 
+    text-decoration: none;
+    margin-left: 10px;
+    font-weight: bold;
+}
+
+.enter-code-text {
+    font-size: 0.7rem;
+    color: #ffffff;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    font-weight: bold;
+}
+
+/* OTP Boxes */
+.otp-container {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+/* Force the OTP boxes to be brown/beige, overriding the black login inputs */
+input.otp-input {
+    width: 50px;
+    height: 60px;
+    background-color: rgba(160, 140, 110, 0.6) !important; /* The brown glass color */
+    border: none !important;
+    border-radius: 8px !important; /* Squares with rounded corners, not pills */
+    text-align: center;
+    font-size: 1.5rem;
+    color: #ffffff;
+    font-weight: bold;
+    outline: none;
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+    padding: 0;
+}
+
+/* Resend */
+.resend-row {
+    font-size: 0.7rem;
+    color: #ffffff;
+    margin-bottom: 25px;
+}
+
+.resend-link {
+    color: #4ade80; 
+    text-decoration: none;
+    font-weight: bold;
+    margin-left: 5px;
+}
+
+/* Continue Button */
+.continue-btn {
+    width: 60%;
+    background: linear-gradient(to right, #3B82F6, #8B5CF6); 
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 10px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    margin: 0 auto;
+    display: block;
+}
+
+.continue-btn:hover {
+    transform: scale(1.02);
+}
+
+/* =========================================
+   USER PROFILE PAGE STYLES (EXACT MATCH)
+   ========================================= */
+
+.user-page-body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 25px 20px; /* Space from the top of the browser */
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers everything horizontally */
+    justify-content: flex-start; /* Anchors to the top, not the middle */
+    overflow-x: hidden;
+}
+
+/* --- TOP NAVIGATION BAR --- */
+/* --- TOP NAVIGATION BAR --- */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: rgba(45, 75, 45, 0.6); 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    padding: 10px 30px;
+    
+    /* CHANGED THESE TWO LINES TO MAKE IT WIDER */
+    width: 98%; 
+    max-width: 1600px; 
+    
+    margin: 20px auto; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    box-sizing: border-box;
+}
+
+/* Left Side (Logo & Text) */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1; /* Balances the space so center stays truly centered */
+}
+
+.nav-logo {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.nav-brand {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: 800;
+    font-style: italic; /* Italicized like your image */
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+/* Center Links */
+.nav-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #6ee7b7; /* Mint green text */
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 700;
+    font-style: italic; /* Italicized */
+    padding: 8px 16px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+/* The Active Green Pill */
+.nav-link.active {
+    background-color: rgba(74, 222, 128, 0.25); 
+    color: #ffffff;
+    border: 1px solid rgba(74, 222, 128, 0.3);
+}
+
+.nav-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* The Slash Dividers */
+.nav-divider {
+    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.2rem;
+    font-weight: 300;
+    font-style: italic;
+}
+
+/* Right Side (Bell & Avatar) */
+.nav-right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 20px;
+    flex: 1; /* Balances the space */
+    color: #ffffff;
+}
+
+.notification-icon {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+/* --- MAIN CONTENT CONTAINER --- */
+.user-main-container {
+    margin-top: 40px; /* Space between navbar and content */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Forces the back button to the left */
+    width: 90%; 
+    max-width: 900px; /* Narrows the card down so it looks like the screenshot */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- BACK TO DASHBOARD BUTTON --- */
+.back-dashboard-btn {
+    background-color: rgba(213, 223, 212, 0.65); /* Deep forest green glass */
+    color: #09ab44; /* Mint green text */
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    border: 1px solid rgba(74, 222, 128, 0.4); /* Subtle green border */
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.back-dashboard-btn:hover {
+    background-color: rgba(82, 146, 72, 0.9); /* Solidifies on hover */
+    color: #ffffff; /* Turns white */
+    box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4); /* Green glow */
+    transform: translateY(-2px); /* Slight lift effect */
+}
+
+/* --- PROFILE CARD --- */
+.profile-card {
+    background-color: rgba(255, 255, 255, 0.25); /* Very light frosted glass */
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 24px;
+    padding: 30px 40px; /* Inner spacing */
+    width: 100%; /* Takes full width of the 900px container */
+    box-sizing: border-box;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* --- HEADER (Account / Edit Button) --- */
+.profile-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.profile-titles h2 {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin: 0;
+    font-weight: 900;
+    font-style: italic;
+}
+
+.profile-titles p {
+    color: #ffffff;
+    font-size: 0.85rem;
+    margin: -5px 0 0 0;
+    font-weight: 700;
+    font-style: italic;
+}
+
+.edit-btn {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 20px;
+    padding: 8px 25px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.edit-btn:hover {
+    background-color: #f0f0f0;
+}
+
+/* --- PROFILE DATA GRID --- */
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 25px; 
+    column-gap: 20px;
+    padding-left: 40px; /* Pushes the data inward from the left edge */
+    padding-right: 20px;
+}
+
+.profile-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.label {
+    color: #ffffff;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 0.8rem;
+}
+
+.value {
+    font-weight: 700;
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+.value.green {
+    color: #4c63d6; /* Bright green */
+}
+
+
+/* =========================================
+   EDIT PROFILE MODAL (POPUP)
+   ========================================= */
+
+/* The dark blurry background */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5); /* Dims the background */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+/* The dark green box */
+.modal-content {
+    background-color: #2b3a2b; /* Solid dark olive/forest green */
+    border-radius: 20px;
+    padding: 35px 30px;
+    width: 340px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 25px; /* Space between the sections */
+}
+
+/* The X close button */
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.close-modal:hover {
+    color: #4ade80;
+}
+
+/* The upload box */
+.upload-box {
+    border: 1.5px solid #4ade80; /* Solid mint green border */
+    border-radius: 12px;
+    height: 90px;
+    width: 170px;
+    margin: 0 auto; /* Centers the box */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4ade80;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.upload-box:hover {
+    background-color: rgba(74, 222, 128, 0.1);
+}
+
+/* Container for the rows */
+.modal-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+/* Each row (Label + Input) */
+.input-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+/* The green labels */
+.input-group label {
+    color: #6ee7b7; /* Light mint green */
+    font-style: italic;
+    font-weight: bold;
+    font-size: 0.7rem;
+    width: 90px; /* Forces all inputs to align perfectly */
+    flex-shrink: 0;
+    text-align: left;
+}
+
+/* The white input boxes */
+.input-group input {
+    flex: 1;
+    background-color: #e6e6e6; /* Light gray/white */
+    border: none;
+    border-radius: 4px;
+    padding: 7px 10px;
+    color: #333;
+    font-size: 0.75rem;
+    font-weight: bold;
+    outline: none;
+}
+
+/* The Save button container */
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 5px;
+}
+
+/* The pill-shaped Save button */
+.save-btn {
+    background-color: transparent;
+    color: #4ade80;
+    border: 1.5px solid #4ade80;
+    border-radius: 20px;
+    padding: 5px 30px;
+    font-weight: bold;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.save-btn:hover {
+    background-color: #4ade80;
+    color: #2b3a2b;
 }
