@@ -6,15 +6,11 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 import {
-    doc, getDoc, setDoc, updateDoc, serverTimestamp
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-
-import {
-    ALLOWED_DOMAIN, USER_DASHBOARD, ADMIN_DASHBOARD
+    ALLOWED_DOMAIN
 } from "./firebase-config.js";
 
 import {
-    isConfigured, auth, db, isSchoolUser
+    isConfigured, auth, isSchoolUser
 } from "./auth-common.js";
 
 const googleBtn = document.getElementById("google-btn");
@@ -66,29 +62,21 @@ if (!isConfigured) {
                 return;
             }
 
-            // 2. Check the account in Firestore.
-            const ref = doc(db, "users", user.uid);
-            const snap = await getDoc(ref);
-
-            // 3. Register new accounts as pending approval.
-            if (!snap.exists()) {
-                await setDoc(ref, {
-                    email: user.email,
-                    displayName: user.displayName || "",
-                    role: "user",
-                    approved: false,
-                    createdAt: serverTimestamp(),
-                    lastLogin: serverTimestamp()
-                });
-
+            // Register or approve the verified account on the server.
+            const response = await fetch("/api/otp", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Authorization: "Bearer " + await user.getIdToken()
+                },
+                body: JSON.stringify({ action: "register" })
+            });
+            const account = await response.json().catch(() => null);
+            if (!response.ok || !account) {
                 await signOut(auth);
-                showError(REASONS.pending);
+                showError("Account service unavailable. Please try again.");
                 return;
             }
-
-            const account = snap.data();
-
-            // 4. Allow only manually approved accounts.
             if (account.approved !== true) {
                 await signOut(auth);
                 showError(REASONS.pending);
@@ -116,17 +104,8 @@ if (!isConfigured) {
                 return;
             }
 
-            // 8. Update the last successful login.
-            await updateDoc(ref, {
-                displayName: user.displayName || "",
-                lastLogin: serverTimestamp()
-            });
-
-            // 9. Redirect to the correct dashboard.
-            window.location.href =
-                account.role === "admin"
-                    ? ADMIN_DASHBOARD
-                    : USER_DASHBOARD;
+            // Continue to email verification before dashboard access.
+            window.location.href = "verification.html";
 
         } catch (err) {
             console.error(err);

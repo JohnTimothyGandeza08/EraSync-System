@@ -6,6 +6,7 @@
     <title>ERASync - Admin Dashboard</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="admin-style.css">
+    <style>body { visibility: hidden; }</style>
 </head>
 <body class="admin-page-body">
 
@@ -153,7 +154,7 @@
                     <!-- Product 1 -->
                     <div class="admin-product-card" data-product-id="1">
                         <div class="admin-prod-image">
-                            <img src="https://via.placeholder.com/100/ffffff/000000?text=Male+Uniform" alt="Male Uniform">
+                            <img src="assets/male-uniform.svg" alt="Male Uniform">
                         </div>
                         <div class="admin-prod-info">
                             <h3>Male Uniform</h3>
@@ -178,7 +179,7 @@
                     <!-- Product 2 -->
                     <div class="admin-product-card" data-product-id="2">
                         <div class="admin-prod-image">
-                            <img src="https://via.placeholder.com/100/1a2b5c/ffffff?text=PE+Uniform" alt="PE Uniform">
+                            <img src="assets/pe-uniform.svg" alt="PE Uniform">
                         </div>
                         <div class="admin-prod-info">
                             <h3>PE Uniform</h3>
@@ -203,7 +204,7 @@
                     <!-- Product 3 -->
                     <div class="admin-product-card" data-product-id="3">
                         <div class="admin-prod-image">
-                            <img src="https://via.placeholder.com/100/ffffff/000000?text=Female+Uniform" alt="Female Uniform">
+                            <img src="assets/female-uniform.svg" alt="Female Uniform">
                         </div>
                         <div class="admin-prod-info">
                             <h3>Female Uniform</h3>
@@ -441,6 +442,7 @@
         const cancelCreateBtn = document.getElementById("cancelCreateModal");
 
         if (createBtn) createBtn.addEventListener("click", () => { createModal.style.display = "flex"; });
+        if (closeCreateBtn) closeCreateBtn.addEventListener("click", () => { createModal.style.display = "none"; });
         if (cancelCreateBtn) cancelCreateBtn.addEventListener("click", () => { createModal.style.display = "none"; });
         if (createSaveBtn) createSaveBtn.addEventListener("click", () => {
             // TODO: POST new product fields to backend
@@ -472,5 +474,6 @@ document.querySelectorAll(".summary-card").forEach(card => {
     });
 });
     </script>
+    <script type="module" src="admin-auth.js"></script>
 </body>
 </html>

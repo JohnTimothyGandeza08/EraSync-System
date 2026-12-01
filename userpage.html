@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ERASync - User Profile</title>
     <link rel="stylesheet" href="style.css">
+    <style>body { visibility: hidden; }</style>
 </head>
 <body class="user-page-body">
 
@@ -77,7 +78,7 @@
             </div>
 
             <!-- User Avatar -->
-            <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="user-avatar">
+            <img src="logo.png" alt="User Avatar" class="user-avatar">
         </div>
     </header>
 
@@ -96,25 +97,26 @@
                     <p>Profile</p>
                 </div>
                 <button class="edit-btn" id="openModalBtn">Edit</button>
+                <button class="edit-btn" id="student-logout">Log out</button>
             </div>
 
             <div class="profile-grid">
                 <div class="profile-item">
                     <span class="label">First Name:</span>
-                    <span class="value green">Justine</span>
+                    <span class="value green"></span>
                 </div>
                 <div class="profile-item">
                     <span class="label">Email:</span>
-                    <span class="value green">Justine.loreto@neu.edu.ph</span>
+                    <span class="value green"></span>
                 </div>
                 
                 <div class="profile-item">
                     <span class="label">Last Name:</span>
-                    <span class="value green">Loreto</span>
+                    <span class="value green"></span>
                 </div>
                 <div class="profile-item">
                     <span class="label">Contact number:</span>
-                    <span class="value green">09519379700</span>
+                    <span class="value green"></span>
                 </div>
             </div>
         </div>
@@ -139,19 +141,19 @@
             <div class="modal-inputs">
                 <div class="input-group">
                     <label>First Name:</label>
-                    <input type="text" value="Justine">
+                    <input type="text" value="">
                 </div>
                 <div class="input-group">
                     <label>Last Name:</label>
-                    <input type="text" value="Loreto">
+                    <input type="text" value="">
                 </div>
                 <div class="input-group">
                     <label>Email:</label>
-                    <input type="email" value="Justine.loreto@neu.edu.ph">
+                    <input type="email" value="" readonly>
                 </div>
                 <div class="input-group">
                     <label>Contact number:</label>
-                    <input type="text" value="09519379700">
+                    <input type="text" value="">
                 </div>
             </div>
 
@@ -211,5 +213,6 @@
             });
         }
     </script>
+    <script type="module" src="student-auth.js"></script>
 </body>
 </html>

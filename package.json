@@ -1,0 +1,1 @@
+{"name":"erasync-system","private":true,"type":"module","dependencies":{"firebase-admin":"^14.5.1","nodemailer":"^10.6.1"},"overrides":{"jwks-rsa":{"jose":"5.10.0"}}}
