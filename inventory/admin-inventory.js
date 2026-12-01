@@ -1,6 +1,15 @@
 import { auth } from "../auth-common.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { preorderApi, escapeHtml, money, formatDateTime } from "./api-client.js";
+import { escapeHtml, money, formatDateTime } from "./api-client.js";
+import {
+    approveOrder,
+    completeOrder,
+    deactivateUniform as deactivateUniformRecord,
+    getAdminDashboard,
+    rejectOrder,
+    saveUniform
+} from "./inventory.js";
+import { normalizeCapacity } from "./capacity-service.js";
 
 const tbody = document.querySelector(".order-table tbody");
 const inventoryGrid = document.querySelector(".inventory-grid");
@@ -35,7 +44,7 @@ function updateSummary() {
     if (values[1]) values[1].textContent = lowStock;
     if (values[3]) values[3].textContent = todayCount;
 
-    const capacity = dashboardData.capacity;
+    const capacity = normalizeCapacity(dashboardData.capacity);
     let box = document.getElementById("preorder-capacity-panel");
     if (!box) {
         box = document.createElement("section");
@@ -47,9 +56,9 @@ function updateSummary() {
         box.textContent = "Pre-order capacity is not initialized. Create systemConfig/preorderCapacity in Firestore.";
     } else {
         const count = capacity.activeCount;
-        box.innerHTML = `<strong>Pre-order capacity: ${count} / 75 active requests</strong>
+        box.innerHTML = `<strong>Pre-order capacity: ${count} / ${capacity.capacity} active requests</strong>
             <div style="height:10px;background:#e5e7eb;border-radius:20px;margin-top:10px;overflow:hidden">
-              <div style="height:10px;width:${Math.min(100, count / 75 * 100)}%;background:#16a34a"></div>
+              <div style="height:10px;width:${capacity.percentage}%;background:#16a34a"></div>
             </div>
             <small>Pending + Approved requests count toward the limit.</small>`;
     }
@@ -139,20 +148,16 @@ async function handleOrderAction(action, orderId) {
             const date = new Date(localValue);
             if (Number.isNaN(date.getTime())) throw new Error("Invalid pickup date and time.");
             const note = prompt("Optional admin note:", "") || "";
-            await preorderApi("approveOrder", {
-                orderId,
-                pickupDateTime: date.toISOString(),
-                adminNote: note
-            });
+            await approveOrder(orderId, date.toISOString(), note);
             message("Order approved and stock reserved.");
         } else if (action === "reject") {
             const note = prompt("Reason / admin note (optional):", "") || "";
             if (!confirm("Reject or cancel this request?")) return;
-            await preorderApi("rejectOrder", { orderId, adminNote: note });
+            await rejectOrder(orderId, note);
             message("Request rejected and any reservation released.");
         } else if (action === "complete") {
             if (!confirm("Confirm that the student collected the uniform onsite? This deducts physical stock.")) return;
-            await preorderApi("completeOrder", { orderId });
+            await completeOrder(orderId);
             message("Order marked as collected. Physical stock deducted.");
         }
         await refreshDashboard();
@@ -172,7 +177,7 @@ async function addUniform() {
         const price = Number(prompt("Price in PHP:", "0"));
         const availableQuantity = Number(prompt("Physical stock quantity:", "0"));
         const imagePath = prompt("Image path (optional, e.g. assets/female-uniform.svg):", "") || "";
-        await preorderApi("saveUniform", { itemName, category, size, price, availableQuantity, imagePath });
+        await saveUniform({ itemName, category, size, price, availableQuantity, imagePath });
         message("Uniform added.");
         await refreshDashboard();
     } catch (error) {
@@ -192,7 +197,7 @@ async function editUniform(id) {
         if (!size) return;
         const price = Number(prompt("Price:", String(item.price)));
         const availableQuantity = Number(prompt(`Physical stock (must be at least ${item.reservedQuantity} reserved):`, String(item.availableQuantity)));
-        await preorderApi("saveUniform", {
+        await saveUniform({
             uniformId: id, itemName, category, size, price, availableQuantity
         });
         message("Uniform updated.");
@@ -205,7 +210,7 @@ async function editUniform(id) {
 async function deactivateUniform(id) {
     if (!confirm("Deactivate this uniform? It will no longer appear to students.")) return;
     try {
-        await preorderApi("deactivateUniform", { uniformId: id });
+        await deactivateUniformRecord(id);
         message("Uniform deactivated.");
         await refreshDashboard();
     } catch (error) {
@@ -214,7 +219,7 @@ async function deactivateUniform(id) {
 }
 
 async function refreshDashboard() {
-    const result = await preorderApi("adminDashboard");
+    const result = await getAdminDashboard();
     dashboardData = result;
     updateSummary();
     renderOrders();

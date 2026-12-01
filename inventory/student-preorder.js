@@ -1,6 +1,7 @@
 import { auth } from "../auth-common.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-import { preorderApi, escapeHtml, money, formatDateTime } from "./api-client.js";
+import { escapeHtml, money, formatDateTime } from "./api-client.js";
+import { listMyPreorders, listUniforms, submitPreorder } from "./pre-order.js";
 
 const list = document.querySelector(".preorder-list");
 const proceedButton = document.querySelector(".proceed-btn");
@@ -69,7 +70,7 @@ function renderCatalog() {
             button.disabled = true;
             button.textContent = "Submitting...";
             try {
-                const result = await preorderApi("submitOrder", { uniformId, quantity });
+                const result = await submitPreorder(uniformId, quantity);
                 showMessage(result.message || "Waiting for approval of your request.");
                 await loadMyOrders();
             } catch (error) {
@@ -83,7 +84,7 @@ function renderCatalog() {
 }
 
 async function loadCatalog() {
-    const result = await preorderApi("listCatalog");
+    const result = await listUniforms();
     catalog = result.uniforms || [];
     renderCatalog();
 }
@@ -98,7 +99,7 @@ async function loadMyOrders() {
         main?.append(section);
     }
 
-    const result = await preorderApi("myOrders");
+    const result = await listMyPreorders();
     const orders = result.orders || [];
     const target = section.querySelector("#my-orders-list");
     const empty = section.querySelector("#my-orders-empty");
