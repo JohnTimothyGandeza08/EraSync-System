@@ -94,8 +94,18 @@ async function loadMyOrders() {
     if (!section) {
         section = document.createElement("section");
         section.id = "my-preorders";
-        section.style.cssText = "margin:36px 0;padding:22px;border-radius:16px;background:#fff;";
-        section.innerHTML = `<h2>My Pre-Orders</h2><p id="my-orders-empty">Your submitted requests will appear here.</p><div id="my-orders-list"></div>`;
+        section.className = "my-preorders-section";
+        section.innerHTML = `
+            <header class="my-preorders-header">
+                <div>
+                    <p class="my-preorders-eyebrow">ORDER TRACKER</p>
+                    <h2>My Pre-Orders</h2>
+                    <p class="my-preorders-description">Review your requests and their latest status.</p>
+                </div>
+                <span class="my-preorders-count" id="my-orders-count">0 orders</span>
+            </header>
+            <p class="my-orders-empty" id="my-orders-empty">Your submitted requests will appear here.</p>
+            <div class="my-orders-list" id="my-orders-list"></div>`;
         main?.append(section);
     }
 
@@ -103,6 +113,9 @@ async function loadMyOrders() {
     const orders = result.orders || [];
     const target = section.querySelector("#my-orders-list");
     const empty = section.querySelector("#my-orders-empty");
+    const count = section.querySelector("#my-orders-count");
+
+    count.textContent = `${orders.length} ${orders.length === 1 ? "order" : "orders"}`;
 
     if (!orders.length) {
         empty.hidden = false;
@@ -119,13 +132,34 @@ async function loadMyOrders() {
                 : order.status === "Rejected"
                     ? `Request rejected.${order.adminNote ? " Note: " + escapeHtml(order.adminNote) : ""}`
                     : "Collected onsite. Your order is completed.";
+        const statusClass = order.status === "Pending"
+            ? "pending"
+            : order.status === "Approved"
+                ? "approved"
+                : order.status === "Rejected"
+                    ? "rejected"
+                    : "collected";
 
-        return `<article style="border:1px solid #ddd;border-radius:10px;padding:14px;margin:10px 0;">
-            <strong>${escapeHtml(order.itemName)} — ${escapeHtml(order.size)}</strong>
-            <p>Order: ${escapeHtml(order.orderID)} · Quantity: ${order.quantity} · ${money(order.price)} each</p>
-            <p><strong>Status: ${escapeHtml(order.status)}</strong></p>
-            <p>${statusText}</p>
-            <small>Submitted: ${formatDateTime(order.timestampMs)}</small>
+        return `<article class="my-order-card">
+            <div class="my-order-top">
+                <div class="my-order-heading">
+                    <h3>${escapeHtml(order.itemName)} <span>— ${escapeHtml(order.size)}</span></h3>
+                    <p class="my-order-number">Order <strong>${escapeHtml(order.orderID)}</strong></p>
+                </div>
+                <span class="my-order-status ${statusClass}">${escapeHtml(order.status)}</span>
+            </div>
+            <div class="my-order-details">
+                <div class="my-order-detail">
+                    <span>Quantity</span>
+                    <strong>${order.quantity}</strong>
+                </div>
+                <div class="my-order-detail">
+                    <span>Price per item</span>
+                    <strong>${money(order.price)}</strong>
+                </div>
+            </div>
+            <p class="my-order-message ${statusClass}">${statusText}</p>
+            <p class="my-order-submitted">Submitted <time>${formatDateTime(order.timestampMs)}</time></p>
         </article>`;
     }).join("");
 }
