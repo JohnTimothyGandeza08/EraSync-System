@@ -1,3 +1,6 @@
+/* =========================================
+   GLOBAL & LOGIN PAGE STYLES
+   ========================================= */
 body {
     background: linear-gradient(to bottom, #1A4314 0%, #D2B48C 16%, #D2B48C 88%, #1A4314 100%);
     background-attachment: fixed;
@@ -9,6 +12,7 @@ body {
     justify-content: center;
     align-items: center;
 }
+
 .wrapper {
     display: flex;
     justify-content: center;
@@ -23,10 +27,10 @@ h1 {
     color: #ffffff;
     font-weight: 800;
     font-size: 2rem;
-    margin-top: 0;        /* Removes the huge gap above the text */
+    margin-top: 0;
     margin-bottom: 5px;
     text-align: center;
-    letter-spacing: 1px;  /* Gives the letters a bit of breathing room */
+    letter-spacing: 1px;
 }
 
 p {
@@ -35,15 +39,14 @@ p {
     margin-top: 0;
     margin-bottom: 25px;
     text-align: center;
-    font-style: italic;   /* Makes it italic like your target image */
+    font-style: italic;
 }
 
-/* --- GLASSMORPHISM FORM CARD --- */
 .form-card {
-    background-color: rgba(45, 60, 35, 0.85); /* Dark olive green glass */
+    background-color: rgba(45, 60, 35, 0.85);
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
-    border: 1px solid rgba(255, 255, 255, 0.1); /* Light glass edge */
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 30px;
     padding: 35px 30px;
     width: 400px;
@@ -53,7 +56,6 @@ p {
     box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
 }
 
-/* --- TOGGLE BUTTONS (USER / ADMIN) --- */
 .toggle {
     display: flex;
     justify-content: center;
@@ -76,22 +78,19 @@ p {
     transition: all 0.3s ease;
 }
 
-/* User turns GREEN */
 .toggle button.active-user {
     background-color: #22C55E; 
     color: white;
     box-shadow: 0 0 10px rgba(34, 197, 94, 0.5); 
 }
 
-/* Admin turns BLUE */
 .toggle button.active-admin {
     background-color: #3B82F6; 
     color: white;
     box-shadow: 0 0 10px rgba(59, 130, 246, 0.5); 
 }
 
-/* --- BLACK PILL INPUTS --- */
- .form-card input[type="text"],
+.form-card input[type="text"],
 .form-card input[type="password"] {
     width: 100%;
     background-color: #000000;
@@ -141,7 +140,6 @@ label {
     transition: 0.3s ease;
 }
 
-/* --- DIVIDER --- */
 .divider {
     display: flex;
     align-items: center;
@@ -160,7 +158,6 @@ label {
     margin: 0 15px;
 }
 
-/* --- GOOGLE BUTTON --- */
 .google-btn {
     border: none;
     width: 100%;
@@ -184,7 +181,6 @@ label {
     border-radius: 50%;
 }
 
-/* --- LEFT SIDE IMAGE --- */
 .left-side {
     width: 380px;
     height: 80vh;
@@ -199,7 +195,6 @@ label {
     object-fit: cover;
 }
 
-/* --- RIGHT SIDE --- */
 .right-side {
     display: flex;
     flex-direction: column;
@@ -207,15 +202,13 @@ label {
     width: 400px;
 }
 
-/* --- HOVER EFFECTS --- */
 .google-btn:hover, .remember-row button:hover {
-    background-color: #1A4314; /* Deep Forest Green */
-    color: #D2B48C; /* Sand Beige text */
+    background-color: #1A4314;
+    color: #D2B48C;
 }
 
-/* Error message styling */
 #auth-error {
-    color: #ff6b6b !important; /* Soft red for errors */
+    color: #ff6b6b !important;
     font-size: 13px;
     margin-top: 15px;
     text-align: center;
@@ -223,16 +216,15 @@ label {
 }
 
 .site-logo {
-    width: 230px;          /* Much smaller, like your target image */
+    width: 230px;
     height: 150px;
     object-fit: contain;
-    margin-bottom: 10px;  /* Tight space between logo and title */
+    margin-bottom: 10px;
 }
 
 /* =========================================
    VERIFICATION PAGE STYLES
    ========================================= */
-
 .verify-body {
     display: flex;
     flex-direction: column;
@@ -240,10 +232,9 @@ label {
     justify-content: center;
     min-height: 100vh;
     margin: 0;
-    overflow: hidden; /* Keeps it from scrolling */
+    overflow: hidden;
 }
 
-/* Back Button */
 .back-btn {
     position: absolute;
     top: 20px;
@@ -267,17 +258,15 @@ label {
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 600px; /* Made it wider to match your target design */
-    transform: scale(0.9); /* Scales everything down slightly to fit the screen */
+    max-width: 600px;
+    transform: scale(0.9);
 }
 
-/* Header Section */
 .verify-header {
     text-align: center;
     margin-bottom: 15px;
 }
 
-/* Make the logo smaller to match the target image */
 .verify-header .site-logo {
     width: auto; 
     height: 75px;
@@ -297,9 +286,7 @@ label {
     color: #E6D5B8;
 }
 
-/* Glass Card */
 .verify-card {
-    /* Darker, more visible glass effect */
     background-color: rgba(140, 130, 90, 0.4); 
     backdrop-filter: blur(15px);
     -webkit-backdrop-filter: blur(15px);
@@ -354,7 +341,6 @@ label {
     font-weight: bold;
 }
 
-/* OTP Boxes */
 .otp-container {
     display: flex;
     justify-content: center;
@@ -362,13 +348,12 @@ label {
     margin-bottom: 25px;
 }
 
-/* Force the OTP boxes to be brown/beige, overriding the black login inputs */
 input.otp-input {
     width: 50px;
     height: 60px;
-    background-color: rgba(160, 140, 110, 0.6) !important; /* The brown glass color */
+    background-color: rgba(160, 140, 110, 0.6) !important;
     border: none !important;
-    border-radius: 8px !important; /* Squares with rounded corners, not pills */
+    border-radius: 8px !important;
     text-align: center;
     font-size: 1.5rem;
     color: #ffffff;
@@ -378,7 +363,6 @@ input.otp-input {
     padding: 0;
 }
 
-/* Resend */
 .resend-row {
     font-size: 0.7rem;
     color: #ffffff;
@@ -392,7 +376,6 @@ input.otp-input {
     margin-left: 5px;
 }
 
-/* Continue Button */
 .continue-btn {
     width: 60%;
     background: linear-gradient(to right, #3B82F6, #8B5CF6); 
@@ -413,13 +396,12 @@ input.otp-input {
 }
 
 /* =========================================
-   USER PROFILE PAGE STYLES (EXACT MATCH)
+   USER PROFILE & NAVBAR STYLES
    ========================================= */
-
 .user-page-body {
     min-height: 100vh;
-    height: 100vh; /* ADDED */
-    overflow-y: auto; /* ADDED: This fixes the scrolling issue! */
+    height: 100vh;
+    overflow-y: auto;
     overflow-x: hidden;
     margin: 0;
     padding: 25px 20px; 
@@ -440,25 +422,20 @@ input.otp-input {
     border: 1px solid rgba(255, 255, 255, 0.15);
     border-radius: 12px;
     padding: 10px 30px;
-    
     width: 98%; 
     max-width: 1600px; 
-    
     margin: 20px auto; 
     box-shadow: 0 4px 15px rgba(0,0,0,0.2);
     box-sizing: border-box;
-
-    /* ADD THESE TWO LINES TO FIX THE OVERLAP */
     position: relative;
     z-index: 100;
 }
 
-/* Left Side (Logo & Text) */
 .nav-left {
     display: flex;
     align-items: center;
     gap: 12px;
-    flex: 1; /* Balances the space so center stays truly centered */
+    flex: 1;
 }
 
 .nav-logo {
@@ -472,12 +449,11 @@ input.otp-input {
     color: #ffffff;
     font-size: 1.2rem;
     font-weight: 800;
-    font-style: italic; /* Italicized like your image */
+    font-style: italic;
     letter-spacing: 0.5px;
     margin: 0;
 }
 
-/* Center Links */
 .nav-center {
     display: flex;
     align-items: center;
@@ -489,17 +465,16 @@ input.otp-input {
     display: flex;
     align-items: center;
     gap: 8px;
-    color: #6ee7b7; /* Mint green text */
+    color: #6ee7b7;
     text-decoration: none;
     font-size: 0.85rem;
     font-weight: 700;
-    font-style: italic; /* Italicized */
+    font-style: italic;
     padding: 8px 16px;
     border-radius: 8px;
     transition: 0.3s;
 }
 
-/* The Active Green Pill */
 .nav-link.active {
     background-color: rgba(74, 222, 128, 0.25); 
     color: #ffffff;
@@ -511,7 +486,6 @@ input.otp-input {
     height: 16px;
 }
 
-/* The Slash Dividers */
 .nav-divider {
     color: rgba(255, 255, 255, 0.3);
     font-size: 1.2rem;
@@ -519,13 +493,12 @@ input.otp-input {
     font-style: italic;
 }
 
-/* Right Side (Bell & Avatar) */
 .nav-right {
     display: flex;
     align-items: center;
     justify-content: flex-end;
     gap: 20px;
-    flex: 1; /* Balances the space */
+    flex: 1;
     color: #ffffff;
 }
 
@@ -542,19 +515,17 @@ input.otp-input {
     object-fit: cover;
 }
 
-/* --- MAIN CONTENT CONTAINER --- */
 .user-main-container {
-    margin-top: 40px; /* Space between navbar and content */
+    margin-top: 40px;
     display: flex;
     flex-direction: column;
-    align-items: flex-start; /* Forces the back button to the left */
+    align-items: flex-start;
     width: 90%; 
-    max-width: 900px; /* Narrows the card down so it looks like the screenshot */
+    max-width: 900px;
     margin-left: auto;
     margin-right: auto;
 }
 
-/* --- BACK TO DASHBOARD BUTTON --- */
 .back-dashboard-btn {
     background-color: rgba(213, 223, 212, 0.65); 
     color: #09ab44; 
@@ -573,33 +544,29 @@ input.otp-input {
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-
-    /* ADD THESE TWO LINES */
     align-self: flex-start;
     width: fit-content;
 }
 
 .back-dashboard-btn:hover {
-    background-color: rgba(82, 146, 72, 0.9); /* Solidifies on hover */
-    color: #ffffff; /* Turns white */
-    box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4); /* Green glow */
-    transform: translateY(-2px); /* Slight lift effect */
+    background-color: rgba(82, 146, 72, 0.9);
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(74, 222, 128, 0.4);
+    transform: translateY(-2px);
 }
 
-/* --- PROFILE CARD --- */
 .profile-card {
-    background-color: rgba(255, 255, 255, 0.25); /* Very light frosted glass */
+    background-color: rgba(255, 255, 255, 0.25);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border: 1px solid rgba(255, 255, 255, 0.4);
     border-radius: 24px;
-    padding: 30px 40px; /* Inner spacing */
-    width: 100%; /* Takes full width of the 900px container */
+    padding: 30px 40px;
+    width: 100%;
     box-sizing: border-box;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
-/* --- HEADER (Account / Edit Button) --- */
 .profile-card-header {
     display: flex;
     justify-content: space-between;
@@ -639,13 +606,12 @@ input.otp-input {
     background-color: #f0f0f0;
 }
 
-/* --- PROFILE DATA GRID --- */
 .profile-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     row-gap: 25px; 
     column-gap: 20px;
-    padding-left: 40px; /* Pushes the data inward from the left edge */
+    padding-left: 40px;
     padding-right: 20px;
 }
 
@@ -669,23 +635,20 @@ input.otp-input {
 }
 
 .value.green {
-    color: #22c55e; /* Bright green */
+    color: #22c55e;
 }
 
-
 /* =========================================
-   EDIT PROFILE MODAL (POPUP)
+   EDIT PROFILE MODAL POPUP
    ========================================= */
-
-/* The dark blurry background */
 .modal-overlay {
-    display: none; /* Hidden by default */
+    display: none;
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5); /* Dims the background */
+    background-color: rgba(0, 0, 0, 0.5);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
     z-index: 1000;
@@ -693,9 +656,8 @@ input.otp-input {
     align-items: center;
 }
 
-/* The dark green box */
 .modal-content {
-    background-color: #2b3a2b; /* Solid dark olive/forest green */
+    background-color: #2b3a2b;
     border-radius: 20px;
     padding: 35px 30px;
     width: 340px;
@@ -703,10 +665,9 @@ input.otp-input {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: 25px; /* Space between the sections */
+    gap: 25px;
 }
 
-/* The X close button */
 .close-modal {
     position: absolute;
     top: 15px;
@@ -724,13 +685,12 @@ input.otp-input {
     color: #4ade80;
 }
 
-/* The upload box */
 .upload-box {
-    border: 1.5px solid #4ade80; /* Solid mint green border */
+    border: 1.5px solid #4ade80;
     border-radius: 12px;
     height: 90px;
     width: 170px;
-    margin: 0 auto; /* Centers the box */
+    margin: 0 auto;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -743,7 +703,6 @@ input.otp-input {
     background-color: rgba(74, 222, 128, 0.1);
 }
 
-/* Container for the rows */
 .modal-inputs {
     display: flex;
     flex-direction: column;
@@ -751,7 +710,6 @@ input.otp-input {
     width: 100%;
 }
 
-/* Each row (Label + Input) */
 .input-group {
     display: flex;
     align-items: center;
@@ -759,21 +717,19 @@ input.otp-input {
     gap: 10px;
 }
 
-/* The green labels */
 .input-group label {
-    color: #6ee7b7; /* Light mint green */
+    color: #6ee7b7;
     font-style: italic;
     font-weight: bold;
     font-size: 0.7rem;
-    width: 90px; /* Forces all inputs to align perfectly */
+    width: 90px;
     flex-shrink: 0;
     text-align: left;
 }
 
-/* The white input boxes */
 .input-group input {
     flex: 1;
-    background-color: #e6e6e6; /* Light gray/white */
+    background-color: #e6e6e6;
     border: none;
     border-radius: 4px;
     padding: 7px 10px;
@@ -783,14 +739,12 @@ input.otp-input {
     outline: none;
 }
 
-/* The Save button container */
 .modal-footer {
     display: flex;
     justify-content: flex-end;
     margin-top: 5px;
 }
 
-/* The pill-shaped Save button */
 .save-btn {
     background-color: transparent;
     color: #4ade80;
@@ -808,26 +762,18 @@ input.otp-input {
     color: #2b3a2b;
 }
 
-
 /* =========================================
-   NOTIFICATION DROPDOWN (FACEBOOK STYLE)
+   NOTIFICATION DROPDOWN & PAGE
    ========================================= */
-
 .notification-container {
     position: relative;
     display: inline-block;
-}
-
-.notification-icon {
-    cursor: pointer;
-    transition: 0.3s;
 }
 
 .notification-icon:hover {
     color: #4ade80;
 }
 
-/* The red notification dot */
 .notif-badge {
     position: absolute;
     top: 0px;
@@ -836,15 +782,14 @@ input.otp-input {
     height: 8px;
     background-color: #ef4444;
     border-radius: 50%;
-    border: 2px solid #2d4b2d; /* Matches navbar background */
+    border: 2px solid #2d4b2d;
 }
 
-/* The Dropdown Container */
 .notif-dropdown {
-    display: none; /* Hidden by default */
+    display: none;
     position: absolute;
-    top: 40px; /* Positioned perfectly under the bell */
-    right: 0px; /* Aligns with the right edge of the bell, not off-screen */
+    top: 40px;
+    right: 0px;
     width: 340px;
     background-color: rgba(255, 255, 255, 0.95); 
     backdrop-filter: blur(20px);
@@ -863,7 +808,7 @@ input.otp-input {
 
 .notif-header h3 {
     margin: 0;
-    color: #1a4314; /* Dark green */
+    color: #1a4314;
     font-size: 1.1rem;
     font-weight: 800;
     font-style: italic;
@@ -874,7 +819,6 @@ input.otp-input {
     overflow-y: auto;
 }
 
-/* Individual Notification Item */
 .notif-item {
     display: flex;
     align-items: flex-start;
@@ -889,10 +833,9 @@ input.otp-input {
 }
 
 .notif-item.unread {
-    background-color: rgba(74, 222, 128, 0.1); /* Light green tint for unread */
+    background-color: rgba(74, 222, 128, 0.1);
 }
 
-/* Small circular icons for the notifications */
 .notif-icon {
     width: 35px;
     height: 35px;
@@ -920,11 +863,10 @@ input.otp-input {
 
 .notif-time {
     font-size: 0.7rem;
-    color: #4ade80; /* Mint green time */
+    color: #4ade80;
     font-weight: bold;
 }
 
-/* See All Button */
 .notif-see-all {
     display: block;
     text-align: center;
@@ -942,11 +884,6 @@ input.otp-input {
     background-color: rgba(26, 67, 20, 0.1);
     color: #22c55e;
 }
-
-
-/* =========================================
-   FULL NOTIFICATIONS PAGE
-   ========================================= */
 
 .full-notif-card {
     background-color: rgba(255, 255, 255, 0.25); 
@@ -971,7 +908,7 @@ input.otp-input {
     align-items: flex-start;
     gap: 15px;
     padding: 15px;
-    background-color: rgba(255, 255, 255, 0.1); /* Slight highlight */
+    background-color: rgba(255, 255, 255, 0.1);
     border-radius: 15px;
     border: 1px solid transparent;
     transition: 0.2s;
@@ -983,49 +920,40 @@ input.otp-input {
 }
 
 .full-notif-item.unread {
-    background-color: rgba(74, 222, 128, 0.15); /* Green tint */
+    background-color: rgba(74, 222, 128, 0.15);
     border-color: rgba(74, 222, 128, 0.3);
 }
 
 .full-notif-item .notif-content p {
-    font-size: 0.9rem; /* Larger text for full page */
+    font-size: 0.9rem;
 }
 
 /* =========================================
-   USER DASHBOARD (PRODUCTS PAGE)
+   USER DASHBOARD & PRODUCTS PAGE
    ========================================= */
-
 .dashboard-container {
     width: 98%;
     max-width: 1600px;
     margin: 20px auto;
-    padding-bottom: 50px; /* ADDED: Prevents cards from being cut off at the bottom */
+    padding-bottom: 50px;
     display: flex;
     flex-direction: column;
     gap: 25px;
 }
 
-
-
-
-
-
-/* --- SEARCH & FILTER BAR --- */
 .filter-bar {
-    background-color: rgba(45, 75, 45, 0.6); /* Dark green glass */
+    background-color: rgba(45, 75, 45, 0.6);
     backdrop-filter: blur(12px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 15px;
-    padding: 12px 25px; /* Flatter padding */
+    padding: 12px 25px;
     display: flex;
     align-items: center;
-    justify-content: space-between; /* Spreads everything out */
+    justify-content: space-between;
     gap: 15px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.15);
 }
 
-/* Search Box - Now with a thin outline */
-/* Search Box - Now with a thin outline */
 .search-box {
     display: flex;
     align-items: center;
@@ -1034,13 +962,12 @@ input.otp-input {
     border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 8px 15px;
     border-radius: 8px;
-    width: 300px; /* Made it a fixed, smaller width */
-    flex: 0 0 300px; /* Prevents it from stretching */
+    width: 300px;
+    flex: 0 0 300px;
 }
 
-/* Override the global input styles just for the search box */
 .search-box input[type="text"] {
-    padding: 0 !important; /* Removes the huge padding */
+    padding: 0 !important;
     margin-bottom: 0 !important;
     background-color: transparent !important;
     border: none !important;
@@ -1055,13 +982,11 @@ input.otp-input {
     color: #a9b8a8;
 }
 
-
-/* Dropdowns Container */
 .filter-dropdowns {
     display: flex;
     align-items: center;
     gap: 20px;
-    margin-right: auto; /* Pushes the Reset button to the far right */
+    margin-right: auto;
     margin-left: 10px;
 }
 
@@ -1075,11 +1000,10 @@ input.otp-input {
     font-weight: bold;
 }
 
-/* The Select Dropdowns - Outline style */
 .filter-item select {
-    background-color: rgba(30, 60, 30, 0.4); /* Slight dark fill */
+    background-color: rgba(30, 60, 30, 0.4);
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.2); /* Thin outline */
+    border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
     padding: 4px 10px;
     outline: none;
@@ -1087,10 +1011,9 @@ input.otp-input {
     font-style: italic;
     font-weight: bold;
     cursor: pointer;
-    appearance: auto; /* Keeps the native arrow */
+    appearance: auto;
 }
 
-/* Reset Button - Outline style */
 .reset-btn {
     background-color: transparent;
     color: #fff;
@@ -1109,16 +1032,14 @@ input.otp-input {
     border-color: rgba(255, 255, 255, 0.4);
 }
 
-/* --- PRODUCT GRID --- */
 .product-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
-/* --- PRODUCT CARD --- */
 .product-card {
-    background-color: rgba(45, 65, 45, 0.7); /* Dark olive green */
+    background-color: rgba(45, 65, 45, 0.7);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
@@ -1133,11 +1054,10 @@ input.otp-input {
     transform: translateY(-5px);
 }
 
-/* Left side image area */
 .product-image {
     width: 180px;
     height: 180px;
-    background-color: rgba(200, 200, 190, 0.8); /* Light beige background */
+    background-color: rgba(200, 200, 190, 0.8);
     border-radius: 15px;
     display: flex;
     justify-content: center;
@@ -1152,7 +1072,6 @@ input.otp-input {
     object-fit: contain;
 }
 
-/* Right side info area */
 .product-info {
     display: flex;
     flex-direction: column;
@@ -1189,8 +1108,9 @@ input.otp-input {
     font-style: italic;
     font-weight: bold;
 }
+
 .price {
-    color: #4ade80; /* Bright green */
+    color: #4ade80;
     font-weight: bold;
     font-style: italic;
     font-size: 1rem;
@@ -1228,10 +1148,9 @@ input.otp-input {
     cursor: pointer;
 }
 
-/* Pre-order Button */
 .preorder-btn {
     align-self: flex-end;
-    background: linear-gradient(to right, #3B82F6, #8B5CF6); /* Blue to purple */
+    background: linear-gradient(to right, #3B82F6, #8B5CF6);
     color: white;
     border: none;
     border-radius: 20px;
@@ -1243,7 +1162,7 @@ input.otp-input {
     align-items: center;
     gap: 6px;
     transition: 0.3s;
-    margin-top: auto; /* Pushes button to the bottom */
+    margin-top: auto;
 }
 
 .preorder-btn:hover {
@@ -1251,21 +1170,12 @@ input.otp-input {
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
 }
 
-/* Mobile Responsiveness */
-@media (max-width: 1100px) {
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-
 /* =========================================
    PRE-ORDER PAGE STYLES
    ========================================= */
-
 .preorder-container {
     width: 100%;
-    max-width: 700px; /* Keeps the cards narrow and centered */
+    max-width: 700px;
     margin: 20px auto;
     padding-bottom: 50px;
     display: flex;
@@ -1279,9 +1189,8 @@ input.otp-input {
     margin-top: 10px;
 }
 
-/* Individual Card */
 .preorder-card {
-    background-color: rgba(45, 65, 45, 0.7); /* Dark olive green */
+    background-color: rgba(45, 65, 45, 0.7);
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 20px;
@@ -1291,7 +1200,6 @@ input.otp-input {
     box-shadow: 0 6px 20px rgba(0,0,0,0.2);
 }
 
-/* Left Side Image */
 .preorder-image {
     width: 160px;
     height: 180px;
@@ -1310,7 +1218,6 @@ input.otp-input {
     object-fit: contain;
 }
 
-/* Right Side Info */
 .preorder-info {
     display: flex;
     flex-direction: column;
@@ -1326,15 +1233,6 @@ input.otp-input {
     font-weight: 800;
 }
 
-.category {
-    color: #ccc;
-    font-size: 0.75rem;
-    margin-top: 2px;
-    margin-bottom: 15px;
-    font-style: italic;
-}
-
-/* Details Grid (Price, Size, Quantity) */
 .preorder-details {
     display: flex;
     flex-direction: column;
@@ -1353,17 +1251,9 @@ input.otp-input {
     font-size: 0.8rem;
     font-style: italic;
     font-weight: bold;
-    width: 70px; /* Aligns the inputs perfectly */
+    width: 70px;
 }
 
-.price {
-    color: #4ade80;
-    font-weight: bold;
-    font-style: italic;
-    font-size: 0.95rem;
-}
-
-/* Small Dropdown & Input */
 .small-select, .small-input {
     background-color: rgba(20, 40, 20, 0.6);
     color: #fff;
@@ -1382,17 +1272,9 @@ input.otp-input {
 .small-input {
     width: 50px;
     text-align: center;
-    /* Override global input styles */
     margin-bottom: 0 !important;
 }
 
-/* Override the white spin buttons on number inputs for a cleaner look */
-.small-input::-webkit-inner-spin-button, 
-.small-input::-webkit-outer-spin-button { 
-    opacity: 1; 
-}
-
-/* Confirm Button inside Card */
 .confirm-preorder-btn {
     align-self: flex-end;
     background: linear-gradient(to right, #3B82F6, #8B5CF6);
@@ -1414,18 +1296,16 @@ input.otp-input {
     box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
 }
 
-/* Proceed Button Container */
 .proceed-container {
     display: flex;
     justify-content: flex-end;
     margin-top: 30px;
 }
 
-/* Large Proceed Button */
 .proceed-btn {
-    background-color: #1e3a8a; /* Deep navy blue */
+    background-color: #1e3a8a;
     color: #ffffff;
-    border: 2px solid #3B82F6; /* Bright blue border */
+    border: 2px solid #3B82F6;
     border-radius: 8px;
     padding: 12px 24px;
     font-size: 0.8rem;
@@ -1433,15 +1313,343 @@ input.otp-input {
     letter-spacing: 0.5px;
     cursor: pointer;
     transition: 0.3s;
-    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4); /* Blue glow */
+    box-shadow: 0 0 15px rgba(59, 130, 246, 0.4);
 }
 
 .proceed-btn:hover {
     background-color: #2563eb;
-    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8); /* Stronger glow on hover */
+    box-shadow: 0 0 25px rgba(59, 130, 246, 0.8);
 }
+
 /* Minimal functional OTP controls; retain original visual styling. */
 button.resend-link { background: none; border: 0; padding: 0; font: inherit; font-weight: bold; cursor: pointer; }
 button.resend-link:disabled, .continue-btn:disabled { opacity: .6; cursor: not-allowed; }
 #message { color: #fff; margin: 12px 0 0; font-style: normal; }
 #message:empty { display: none; }
+
+/* =========================================
+   PRE-ORDER CONFIRMATION MODALS & TOAST
+   ========================================= */
+.modal-overlay.open { display: flex; }
+
+.modal-box {
+    position: relative;
+    background-color: rgba(30, 45, 30, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(110, 231, 183, 0.25);
+    border-radius: 22px;
+    padding: 28px 26px 24px;
+    width: 460px;
+    max-width: calc(100% - 40px);
+    max-height: 88vh;
+    overflow-y: auto;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    box-sizing: border-box;
+    animation: modalPop 0.25s ease-out;
+}
+
+@keyframes modalPop {
+    from { opacity: 0; transform: translateY(18px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 12px; right: 16px;
+    background: none; border: none;
+    color: #8fa38c;
+    font-size: 1.6rem; font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.modal-close:hover { color: #4ade80; }
+
+.modal-title {
+    color: #ffffff;
+    font-size: 1.25rem;
+    font-weight: 900;
+    font-style: italic;
+    margin: 0 0 4px 0;
+}
+.modal-title.center { text-align: center; }
+
+.modal-sub {
+    color: #b9c9b6;
+    font-size: 0.78rem;
+    font-style: italic;
+    margin: 0 0 18px 0;
+    text-align: left;
+}
+.modal-sub.center { text-align: center; }
+
+.summary-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+.summary-item > div { min-width: 0; }
+
+.summary-item h4 {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+}
+
+.summary-item p {
+    margin: 2px 0 0 0;
+    font-size: 0.7rem;
+    color: #a9b8a8;
+    font-style: italic;
+    text-align: left;
+}
+
+.summary-item-price {
+    color: #4ade80;
+    font-weight: 800;
+    font-style: italic;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+.summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-top: 1px dashed rgba(110, 231, 183, 0.3);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-style: italic;
+    color: #d8e6d5;
+}
+.summary-total-amount {
+    color: #4ade80;
+    font-size: 1.1rem;
+    font-weight: 900;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.btn-ghost {
+    background-color: transparent;
+    color: #b9c9b6;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 20px;
+    padding: 9px 18px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-style: italic;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-ghost:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.btn-primary {
+    background: linear-gradient(to right, #3B82F6, #8B5CF6);
+    color: #fff;
+    border: none;
+    border-radius: 20px;
+    padding: 9px 22px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.45);
+}
+
+.status-check {
+    width: 64px; height: 64px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4ade80;
+    background-color: rgba(74, 222, 128, 0.12);
+    border: 2px solid rgba(74, 222, 128, 0.45);
+    box-shadow: 0 0 25px rgba(74, 222, 128, 0.35);
+}
+
+.status-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background-color: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+}
+
+.status-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: #b9c9b6;
+    font-style: italic;
+}
+.status-meta-row strong {
+    color: #ffffff;
+    font-style: normal;
+    font-size: 0.75rem;
+}
+
+.status-badge {
+    background-color: rgba(251, 191, 36, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    padding: 2px 10px;
+    border-radius: 10px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    font-style: normal;
+}
+
+.status-timeline {
+    margin: 18px 0 4px;
+    display: flex;
+    flex-direction: column;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 12px;
+    position: relative;
+    padding-bottom: 16px;
+}
+.timeline-step:last-child { padding-bottom: 0; }
+
+.timeline-step::before {
+    content: '';
+    position: absolute;
+    left: 8px; top: 20px; bottom: 0;
+    width: 2px;
+    background-color: rgba(255, 255, 255, 0.12);
+}
+.timeline-step:last-child::before { display: none; }
+
+.timeline-dot {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background-color: #1e2e1e;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+    margin-top: 2px;
+    z-index: 1;
+}
+
+.timeline-step.done .timeline-dot {
+    background-color: #4ade80;
+    border-color: #4ade80;
+    box-shadow: 0 0 10px rgba(74, 222, 128, 0.6);
+}
+.timeline-step.done::before { background-color: rgba(74, 222, 128, 0.5); }
+
+.timeline-content h5 {
+    margin: 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    font-style: italic;
+    color: #ffffff;
+}
+.timeline-content p {
+    margin: 2px 0 0 0;
+    font-size: 0.68rem;
+    color: #8fa38c;
+    font-style: italic;
+    text-align: left;
+}
+.timeline-step:not(.done) .timeline-content h5 { color: #7f957c; }
+
+.preorder-card.confirmed {
+    border-color: rgba(74, 222, 128, 0.45);
+    box-shadow: 0 0 0 1px rgba(74, 222, 128, 0.25), 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.confirm-preorder-btn.confirmed {
+    background: linear-gradient(to right, #22c55e, #16a34a);
+    box-shadow: 0 0 15px rgba(34, 197, 94, 0.45);
+}
+.confirm-preorder-btn.confirmed:hover {
+    box-shadow: 0 0 22px rgba(34, 197, 94, 0.7);
+}
+
+.small-select:disabled,
+.small-input:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.erasync-toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translate(-50%, 20px);
+    background-color: rgba(30, 45, 30, 0.97);
+    color: #6ee7b7;
+    border: 1px solid rgba(110, 231, 183, 0.4);
+    padding: 12px 22px;
+    border-radius: 30px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    font-style: italic;
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.erasync-toast.show {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+/* Hide number input spinners */
+.small-input::-webkit-outer-spin-button,
+.small-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.small-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Specific styling for the Log out button */
+.logout-btn {
+    background-color: #ef4444; /* Red */
+    color: #ffffff;
+}
+
+.logout-btn:hover {
+    background-color: #dc2626; /* Darker red on hover */
+}

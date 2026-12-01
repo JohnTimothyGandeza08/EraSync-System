@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERASync - My Status</title>
+    <link rel="stylesheet" href="style.css">
+    <style>body { visibility: hidden; }</style>
+</head>
+<body class="user-page-body">
+
+    <header class="top-nav">
+        <div class="nav-left">
+            <img src="logo.png" alt="ERASync Logo" class="nav-logo">
+            <h1 class="nav-brand">ERASync</h1>
+        </div>
+
+        <div class="nav-center">
+            <a href="userpage.html" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                Profile
+            </a>
+            <span class="nav-divider">/</span>
+            <a href="dashboard.html" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg>
+                Dashboard
+            </a>
+            <span class="nav-divider">/</span>
+            <a href="pre-order.html" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                Pre-Order
+            </a>
+            <span class="nav-divider">/</span>
+            <a href="status.html" class="nav-link active">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Status
+            </a>
+        </div>
+
+        <div class="nav-right">
+            <div class="notification-container">
+                <svg class="notification-icon" id="bellIcon" aria-label="Open notifications" aria-expanded="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span class="notif-badge"></span>
+
+                <div id="notifDropdown" class="notif-dropdown">
+                    <div class="notif-header">
+                        <h3>Notifications</h3>
+                    </div>
+                    <div class="notif-list">
+                        <a href="#" class="notif-item unread">
+                            <div class="notif-icon bg-green">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            </div>
+                            <div class="notif-content">
+                                <p><strong>Account Approved!</strong> Your ERASync account has been verified.</p>
+                                <span class="notif-time">2 mins ago</span>
+                            </div>
+                        </a>
+                    </div>
+                    <a href="notifications.html" class="notif-see-all">See All</a>
+                </div>
+            </div>
+            <img src="https://i.pravatar.cc/150?img=11" alt="User avatar" class="user-avatar">
+        </div>
+    </header>
+
+    <main class="preorder-container" style="margin-top: 20px;">
+        <a href="dashboard.html" class="back-dashboard-btn">
+            &larr; Back to Dashboard
+        </a>
+
+        <h2 style="color: #fff; font-style: italic; font-weight: 800; margin: 15px 0 5px 0; font-size: 1.5rem; letter-spacing: 0.5px;">My Pre-Order Status</h2>
+        <p style="color: #ccc; font-style: italic; margin-bottom: 20px;">Track your submitted requests and check their approval status here.</p>
+
+        <div id="userOrderList" class="preorder-list">
+            <!-- Orders will appear here -->
+        </div>
+    </main>
+
+    <!-- CANCELLATION CONFIRMATION MODAL -->
+    <div class="modal-overlay" id="cancelConfirmModal">
+        <div class="modal-box" style="text-align: center; max-width: 400px;">
+            <div style="color: #ff6b6b; margin-bottom: 15px;">
+                <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+            </div>
+            <h2 class="modal-title center" style="font-size: 1.2rem; margin-bottom: 10px;">Cancel Pre-Order?</h2>
+            <p class="modal-sub center" style="margin-bottom: 25px;">Are you sure you want to cancel this pre-order? This action cannot be undone.</p>
+            
+            <div class="modal-actions" style="justify-content: center; gap: 15px;">
+                <button class="btn-ghost" id="keepOrderBtn" style="flex: 1;">No, Keep it</button>
+                <button class="btn-primary" id="confirmCancelBtn" style="flex: 1; background: linear-gradient(to right, #ef4444, #dc2626);">Yes, Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script type="module" src="student-auth.js"></script>
+</body>
+</html>
