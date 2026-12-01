@@ -441,7 +441,7 @@
         const createSaveBtn = document.querySelector(".admin-btn-create-save");
         const cancelCreateBtn = document.getElementById("cancelCreateModal");
 
-        if (createBtn) createBtn.addEventListener("click", () => { createModal.style.display = "flex"; });
+        // Create button is connected to the inventory API module.
         if (closeCreateBtn) closeCreateBtn.addEventListener("click", () => { createModal.style.display = "none"; });
         if (cancelCreateBtn) cancelCreateBtn.addEventListener("click", () => { createModal.style.display = "none"; });
         if (createSaveBtn) createSaveBtn.addEventListener("click", () => {

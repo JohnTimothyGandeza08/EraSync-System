@@ -235,6 +235,8 @@ async function refreshDashboard() {
     }
 }
 
+document.querySelector(".create-item-btn")?.addEventListener("click", addUniform);
+
 document.getElementById("trackerFilter")?.addEventListener("change", renderOrders);
 
 onAuthStateChanged(auth, async user => {
