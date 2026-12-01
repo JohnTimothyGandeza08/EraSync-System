@@ -5,20 +5,34 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ERASync - User Profile</title>
     <link rel="stylesheet" href="style.css">
-    <style>body { visibility: hidden; }</style>
+    <style>
+        body { visibility: hidden; }
+        
+        /* Added styles for organized buttons and image preview */
+        .profile-actions {
+            display: flex;
+            gap: 15px;
+        }
+        .upload-box {
+            position: relative;
+            overflow: hidden;
+        }
+        .upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+    </style>
 </head>
 <body class="user-page-body">
 
-    <!-- Top Navigation Bar -->
     <header class="top-nav">
-        <!-- Left Side -->
         <div class="nav-left">
             <img src="logo.png" alt="Logo" class="nav-logo">
             <h1 class="nav-brand">ERASync</h1>
         </div>
 
-        <!-- Center Links -->
-                <!-- Center Links -->
         <div class="nav-center">
             <a href="userpage.html" class="nav-link active">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -34,21 +48,21 @@
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
                 Pre-Order
             </a>
+            <span class="nav-divider">/</span>
+            <a href="status.html" class="nav-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+                Status
+            </a>
         </div>
 
-        <!-- RIGHT SIDE: Notification Bell & Avatar -->
         <div class="nav-right">
-            
             <div class="notification-container">
-                <!-- Bell Icon -->
                 <svg class="notification-icon" id="bellIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
-                <!-- Red Dot -->
                 <span class="notif-badge"></span>
 
-                <!-- Dropdown Menu -->
                 <div id="notifDropdown" class="notif-dropdown">
                     <div class="notif-header">
                         <h3>Notifications</h3>
@@ -63,155 +77,246 @@
                                 <span class="notif-time">2 mins ago</span>
                             </div>
                         </a>
-                        <a href="#" class="notif-item">
-                            <div class="notif-icon bg-blue">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
-                            </div>
-                            <div class="notif-content">
-                                <p><strong>Pre-Order Status:</strong> Your uniform order is ready for pickup.</p>
-                                <span class="notif-time">1 hour ago</span>
-                            </div>
-                        </a>
                     </div>
                     <a href="notifications.html" class="notif-see-all">See All</a>
                 </div>
             </div>
-
-            <!-- User Avatar -->
-            <img src="logo.png" alt="User Avatar" class="user-avatar">
+            <!-- Added ID to nav avatar for dynamic updating -->
+            <img src="logo.png" alt="User Avatar" class="user-avatar" id="navAvatar">
         </div>
     </header>
 
-    <!-- Main Content -->
     <main class="user-main-container">
-        <!-- Back Button -->
         <a href="dashboard.html" class="back-dashboard-btn">
             &larr; Back to Dashboard
         </a>
 
-        <!-- Profile Card -->
         <div class="profile-card">
             <div class="profile-card-header">
                 <div class="profile-titles">
                     <h2>Account</h2>
                     <p>Profile</p>
                 </div>
-                <button class="edit-btn" id="openModalBtn">Edit</button>
-                <button class="edit-btn" id="student-logout">Log out</button>
+                <!-- Organized Buttons in a flex container -->
+                <div class="profile-actions">
+                    <button class="edit-btn" id="openModalBtn">Edit</button>
+                   <button class="edit-btn logout-btn" id="student-logout">Log out</button>
+                </div>
             </div>
 
             <div class="profile-grid">
                 <div class="profile-item">
                     <span class="label">First Name:</span>
-                    <span class="value green"></span>
+                    <span class="value green" id="displayFirstName"></span>
                 </div>
                 <div class="profile-item">
                     <span class="label">Email:</span>
-                    <span class="value green"></span>
+                    <span class="value green" id="displayEmail"></span>
                 </div>
                 
                 <div class="profile-item">
                     <span class="label">Last Name:</span>
-                    <span class="value green"></span>
+                    <span class="value green" id="displayLastName"></span>
                 </div>
                 <div class="profile-item">
                     <span class="label">Contact number:</span>
-                    <span class="value green"></span>
+                    <span class="value green" id="displayContact"></span>
                 </div>
             </div>
         </div>
     </main>
 
-    <!-- EDIT PROFILE MODAL (POPUP) -->
     <div id="editModal" class="modal-overlay">
         <div class="modal-content">
-            <!-- Close Button -->
             <button class="close-modal" id="closeModal">&times;</button>
-
-            <!-- Upload Box -->
-            <div class="upload-box">
-                <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            
+            <!-- Hidden File Input -->
+            <input type="file" id="editAvatarInput" accept="image/*" style="display: none;">
+            
+            <!-- Clickable Upload Box -->
+            <div class="upload-box" id="uploadBox" onclick="document.getElementById('editAvatarInput').click()">
+                <img id="avatarPreview" src="" alt="Preview">
+                <svg id="uploadIcon" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
                     <line x1="12" y1="11" x2="12" y2="17"></line>
                     <polyline points="9 14 12 11 15 14"></polyline>
                 </svg>
             </div>
 
-            <!-- Input Fields -->
             <div class="modal-inputs">
                 <div class="input-group">
                     <label>First Name:</label>
-                    <input type="text" value="">
+                    <input type="text" id="editFirstName" value="">
                 </div>
                 <div class="input-group">
                     <label>Last Name:</label>
-                    <input type="text" value="">
+                    <input type="text" id="editLastName" value="">
                 </div>
                 <div class="input-group">
                     <label>Email:</label>
-                    <input type="email" value="" readonly>
+                    <input type="email" id="editEmail" value="" readonly>
                 </div>
                 <div class="input-group">
                     <label>Contact number:</label>
-                    <input type="text" value="">
+                    <input type="text" id="editContact" value="">
                 </div>
             </div>
 
-            <!-- Save Button -->
             <div class="modal-footer">
                 <button class="save-btn" id="saveBtn">Save</button>
             </div>
         </div>
     </div>
 
-    <!-- ALL SCRIPTS -->
     <script>
-        // --- 1. Notification Dropdown Logic ---
-        const bellIcon = document.getElementById('bellIcon');
-        const notifDropdown = document.getElementById('notifDropdown');
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Notification Logic ---
+            const bellIcon = document.getElementById('bellIcon');
+            const notifDropdown = document.getElementById('notifDropdown');
+            if (bellIcon && notifDropdown) {
+                bellIcon.addEventListener('click', (e) => {
+                    e.stopPropagation(); 
+                    notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
+                });
+                window.addEventListener('click', (e) => {
+                    if (!notifDropdown.contains(e.target) && e.target !== bellIcon) {
+                        notifDropdown.style.display = 'none';
+                    }
+                });
+            }
 
-        if (bellIcon && notifDropdown) {
-            bellIcon.addEventListener('click', (e) => {
-                e.stopPropagation(); 
-                notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
-            });
+            // --- Profile Functionality ---
+            const defaultProfile = {
+                firstName: "Justine",
+                lastName: "R. Loterte",
+                email: "justine.loterte@neu.edu.ph",
+                contact: "Not set",
+                avatarUrl: "logo.png"
+            };
 
-            window.addEventListener('click', (e) => {
-                if (!notifDropdown.contains(e.target) && e.target !== bellIcon) {
-                    notifDropdown.style.display = 'none';
+            // Load profile from local storage or use default
+            let currentProfile = JSON.parse(localStorage.getItem('erasync_user_profile')) || defaultProfile;
+
+            const displayFirstName = document.getElementById('displayFirstName');
+            const displayLastName = document.getElementById('displayLastName');
+            const displayEmail = document.getElementById('displayEmail');
+            const displayContact = document.getElementById('displayContact');
+            const navAvatar = document.getElementById('navAvatar');
+
+            function renderProfile() {
+                displayFirstName.textContent = currentProfile.firstName;
+                displayLastName.textContent = currentProfile.lastName;
+                displayEmail.textContent = currentProfile.email;
+                displayContact.textContent = currentProfile.contact || 'Not set';
+                
+                if (currentProfile.avatarUrl) {
+                    navAvatar.src = currentProfile.avatarUrl;
                 }
-            });
-        }
+            }
 
-        // --- 2. Edit Modal Logic ---
-        const modal = document.getElementById("editModal");
-        const openModalBtn = document.getElementById("openModalBtn");
-        const closeBtn = document.getElementById("closeModal");
-        const saveBtn = document.getElementById("saveBtn");
+            // Initial render
+            renderProfile();
 
-        if (openModalBtn && modal) {
-            // Open modal
-            openModalBtn.addEventListener("click", () => {
-                modal.style.display = "flex";
-            });
+            // Modal Elements
+            const modal = document.getElementById("editModal");
+            const openModalBtn = document.getElementById("openModalBtn");
+            const closeBtn = document.getElementById("closeModal");
+            const saveBtn = document.getElementById("saveBtn");
+            
+            const editFirstName = document.getElementById("editFirstName");
+            const editLastName = document.getElementById("editLastName");
+            const editEmail = document.getElementById("editEmail");
+            const editContact = document.getElementById("editContact");
+            
+            const editAvatarInput = document.getElementById("editAvatarInput");
+            const avatarPreview = document.getElementById("avatarPreview");
+            const uploadIcon = document.getElementById("uploadIcon");
+            
+            let tempAvatarUrl = currentProfile.avatarUrl;
 
-            // Close modal (X button)
-            closeBtn.addEventListener("click", () => {
-                modal.style.display = "none";
-            });
-
-            // Close modal (Save button)
-            saveBtn.addEventListener("click", () => {
-                modal.style.display = "none";
-            });
-
-            // Close modal (Click outside)
-            window.addEventListener("click", (e) => {
-                if (e.target === modal) {
-                    modal.style.display = "none";
+            function updateModalPreview(url) {
+                if (url && url !== "logo.png") {
+                    avatarPreview.src = url;
+                    avatarPreview.style.display = "block";
+                    uploadIcon.style.display = "none";
+                } else {
+                    avatarPreview.style.display = "none";
+                    uploadIcon.style.display = "block";
                 }
-            });
-        }
+            }
+
+            // Open Modal
+            if (openModalBtn && modal) {
+                openModalBtn.addEventListener("click", () => {
+                    editFirstName.value = currentProfile.firstName;
+                    editLastName.value = currentProfile.lastName;
+                    editEmail.value = currentProfile.email;
+                    editContact.value = currentProfile.contact === 'Not set' ? '' : currentProfile.contact;
+                    
+                    tempAvatarUrl = currentProfile.avatarUrl;
+                    updateModalPreview(tempAvatarUrl);
+                    
+                    modal.style.display = "flex";
+                });
+            }
+
+            // Close Modal
+            const closeModal = () => {
+                modal.style.display = "none";
+                tempAvatarUrl = currentProfile.avatarUrl; // Reset preview state if cancelled
+            };
+
+            if (closeBtn && modal) {
+                closeBtn.addEventListener("click", closeModal);
+                window.addEventListener("click", (e) => {
+                    if (e.target === modal) closeModal();
+                });
+            }
+
+            // Handle Image Upload Preview
+            if (editAvatarInput) {
+                editAvatarInput.addEventListener("change", (e) => {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(event) {
+                            tempAvatarUrl = event.target.result;
+                            updateModalPreview(tempAvatarUrl);
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Save Profile
+            if (saveBtn) {
+                saveBtn.addEventListener("click", () => {
+                    currentProfile.firstName = editFirstName.value.trim() || "Not set";
+                    currentProfile.lastName = editLastName.value.trim() || "Not set";
+                    currentProfile.contact = editContact.value.trim() || "Not set";
+                    currentProfile.avatarUrl = tempAvatarUrl;
+                    
+                    // Save to localStorage
+                    localStorage.setItem('erasync_user_profile', JSON.stringify(currentProfile));
+                    
+                    renderProfile();
+                    closeModal();
+                });
+            }
+
+            // --- Logout Functionality ---
+            const logoutBtn = document.getElementById("student-logout");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", () => {
+                    if (confirm("Are you sure you want to log out?")) {
+                        // Clear session data (adjust this key based on your auth system)
+                        localStorage.removeItem('erasync_user_session'); 
+                        // Redirect to login page (update path if needed)
+                        window.location.href = "index.html"; 
+                    }
+                });
+            }
+        });
     </script>
     <script type="module" src="student-auth.js"></script>
 </body>
