@@ -52,9 +52,23 @@ export async function getRole(user) {
     return role === "admin" || role === "user" ? role : null;
 }
 
+// All OTP operations use the authenticated Firebase token.
+export async function otpRequest(action, code) {
+    const token = await auth.currentUser.getIdToken();
+    const response = await fetch('/api/otp', {
+        method: 'POST', headers: {'Content-Type':'application/json', Authorization:'Bearer '+token},
+        body: JSON.stringify({action, code})
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || 'Verification failed.');
+    return result;
+}
+
 // Logout.
 export async function logout() {
-    if (auth) await signOut(auth);
+    if (auth?.currentUser) {
+        try { await otpRequest("cancel"); } finally { await signOut(auth); window.location.replace(LOGIN_PAGE); }
+    }
 
     window.location.replace(LOGIN_PAGE);
 }
@@ -109,6 +123,11 @@ export function protectPage(allowedRoles, onAllowed) {
                 return deny("forbidden");
             }
 
+            const status = await otpRequest("status");
+            if (!status.verified) {
+                window.location.replace("verification.html");
+                return;
+            }
             onAllowed(user, role);
 
             document.body.style.visibility = "visible";

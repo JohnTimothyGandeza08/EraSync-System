@@ -279,7 +279,7 @@ label {
 
 /* Make the logo smaller to match the target image */
 .verify-header .site-logo {
-    width: px; 
+    width: auto; 
     height: 75px;
     margin-bottom: 5px;
 }
@@ -1440,3 +1440,8 @@ input.otp-input {
     background-color: #2563eb;
     box-shadow: 0 0 25px rgba(59, 130, 246, 0.8); /* Stronger glow on hover */
 }
+/* Minimal functional OTP controls; retain original visual styling. */
+button.resend-link { background: none; border: 0; padding: 0; font: inherit; font-weight: bold; cursor: pointer; }
+button.resend-link:disabled, .continue-btn:disabled { opacity: .6; cursor: not-allowed; }
+#message { color: #fff; margin: 12px 0 0; font-style: normal; }
+#message:empty { display: none; }

@@ -9,7 +9,7 @@
 <body class="verify-body">
 
     <!-- Back to Login Button -->
-    <a href="login.html" class="back-btn">
+    <a href="login.html" class="back-btn" id="back">
         &larr; Back to Login
     </a>
 
@@ -29,35 +29,37 @@
             </div>
             
             <h2>Verify your Identity</h2>
-            <p class="verify-subtext">We have dispatched a 6-digit authentication code to your registered academic email</p>
+            <p class="verify-subtext" id="delivery">Preparing your email verification code…</p>
             
             <div class="email-display">
                 <span>Email:</span>
-                <strong>justine.llto@neu.edu.ph</strong>
-                <a href="#" class="change-link">Change</a>
+                <strong id="email"></strong>
+                <a href="#" class="change-link" id="change">Change</a>
             </div>
 
             <p class="enter-code-text">ENTER 6- DIGIT VERIFICATION CODE</p>
 
             <!-- OTP Inputs -->
-            <div class="otp-container">
-                <input type="text" maxlength="1" class="otp-input" readonly>
-                <input type="text" maxlength="1" class="otp-input" readonly>
-                <input type="text" maxlength="1" class="otp-input" readonly>
-                <input type="text" maxlength="1" class="otp-input" readonly>
-                <input type="text" maxlength="1" class="otp-input" readonly>
-                <input type="text" maxlength="1" class="otp-input" readonly>
+            <form id="otp-form"><div class="otp-container" id="digits">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
+                <input type="text" maxlength="1" class="otp-input" inputmode="numeric">
             </div>
 
             <div class="resend-row">
                 <span>Didn't receive the code?</span>
-                <a href="#" class="resend-link">RESEND CODE</a>
+                <button type="button" class="resend-link" id="resend" disabled>RESEND CODE</button>
             </div>
 
             <!-- Static Continue Button -->
-            <button class="continue-btn" type="button">CONTINUE</button>
+            <button class="continue-btn" id="continue" type="submit" disabled>CONTINUE</button>
+            <p id="message" role="status" aria-live="polite"></p></form>
         </div>
     </div>
 
+<script type="module" src="verification.js"></script>
 </body>
 </html>

@@ -6,6 +6,7 @@
     <title>ERASync - Admin Profile</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="admin-style.css">
+    <style>body { visibility: hidden; }</style>
 </head>
 <body class="admin-page-body">
 
@@ -83,6 +84,7 @@
                     <p>Profile</p>
                 </div>
                 <button class="edit-btn">Edit</button>
+                <button type="button" class="edit-btn" id="admin-logout">Log out</button>
             </div>
 
             <div class="profile-grid">
@@ -108,5 +110,6 @@
     </main>
 
     <script src="script.js"></script>
+    <script type="module" src="admin-auth.js"></script>
 </body>
 </html>
