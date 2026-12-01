@@ -1,27 +1,33 @@
-const userBtn = document.getElementById("user-btn");
-const adminBtn = document.getElementById("admin-btn");
+// ERASync - Shared JavaScript
+// Handles the notification bell dropdown across all pages.
 
-userBtn.addEventListener("click", () => {
-    adminBtn.classList.remove("active-admin"); // Remove navy blue
-    userBtn.classList.add("active-user");      // Add forest green
-});
+document.addEventListener('DOMContentLoaded', () => {
+    const bellIcon = document.getElementById('bellIcon');
+    const notifDropdown = document.getElementById('notifDropdown');
 
-adminBtn.addEventListener("click", () => {
-    userBtn.classList.remove("active-user");   // Remove forest green
-    adminBtn.classList.add("active-admin");    // Add navy blue
-});
+    if (bellIcon && notifDropdown) {
+        bellIcon.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = notifDropdown.style.display === 'block';
+            notifDropdown.style.display = isOpen ? 'none' : 'block';
+            bellIcon.setAttribute('aria-expanded', String(!isOpen));
+        });
 
+        // Close on outside click
+        window.addEventListener('click', (e) => {
+            if (!notifDropdown.contains(e.target) && e.target !== bellIcon) {
+                notifDropdown.style.display = 'none';
+                bellIcon.setAttribute('aria-expanded', 'false');
+            }
+        });
 
-const loginForm = document.getElementById("login-form");
-const usernameInput = document.getElementById("username");
-const passwordInput = document.getElementById("password");
-
-loginForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    if (usernameInput.value.trim() === "" || passwordInput.value.trim() === "") {
-        alert("Please fill in both username and Password!");
-    } else {
-        alert("Welcome, " + usernameInput.value.trim() + "!");
+        // Close on Escape key (accessibility)
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && notifDropdown.style.display === 'block') {
+                notifDropdown.style.display = 'none';
+                bellIcon.setAttribute('aria-expanded', 'false');
+                bellIcon.focus();
+            }
+        });
     }
 });

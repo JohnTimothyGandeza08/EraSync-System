@@ -1,12 +1,7 @@
 body {
-    /* Exact gradient from your screenshot */
     background: linear-gradient(to bottom, #1A4314 0%, #D2B48C 16%, #D2B48C 88%, #1A4314 100%);
-    
-    /* ADD THESE TWO LINES */
-    background-attachment: fixed; 
+    background-attachment: fixed;
     background-size: cover;
-    
-    overflow: hidden;
     font-family: sans-serif;
     margin: 0;
     min-height: 100vh;
@@ -96,9 +91,10 @@ p {
 }
 
 /* --- BLACK PILL INPUTS --- */
-input[type="text"], input[type="password"] {
+ .form-card input[type="text"],
+.form-card input[type="password"] {
     width: 100%;
-    background-color: #000000; 
+    background-color: #000000;
     border: none;
     border-radius: 25px;
     padding: 15px 20px;
@@ -109,7 +105,7 @@ input[type="text"], input[type="password"] {
     outline: none;
 }
 
-::placeholder {
+.form-card ::placeholder {
     color: rgba(255, 255, 255, 0.5);
 }
 
@@ -659,7 +655,7 @@ input.otp-input {
     gap: 8px;
 }
 
-.label {
+.profile-item .label {
     color: #ffffff;
     font-style: italic;
     font-weight: 700;
@@ -673,7 +669,7 @@ input.otp-input {
 }
 
 .value.green {
-    color: #4c63d6; /* Bright green */
+    color: #22c55e; /* Bright green */
 }
 
 
@@ -1186,13 +1182,13 @@ input.otp-input {
     margin-bottom: 10px;
 }
 
-.label {
-    color: #fff;
+.price-row .label,
+.stock-row .label {
+    color: #ffffff;
     font-size: 0.75rem;
     font-style: italic;
     font-weight: bold;
 }
-
 .price {
     color: #4ade80; /* Bright green */
     font-weight: bold;

@@ -8,15 +8,12 @@
 </head>
 <body class="user-page-body">
 
-    <!-- Top Navigation Bar -->
     <header class="top-nav">
-        <!-- Left Side -->
         <div class="nav-left">
-            <img src="logo.png" alt="Logo" class="nav-logo">
+            <img src="logo.png" alt="ERASync Logo" class="nav-logo">
             <h1 class="nav-brand">ERASync</h1>
         </div>
 
-         <!-- Center Links -->
         <div class="nav-center">
             <a href="userpage.html" class="nav-link">
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
@@ -34,18 +31,14 @@
             </a>
         </div>
 
-        <!-- RIGHT SIDE: Notification Bell & Avatar -->
         <div class="nav-right">
             <div class="notification-container">
-                <!-- Bell Icon -->
-                <svg class="notification-icon" id="bellIcon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="notification-icon" id="bellIcon" aria-label="Open notifications" aria-expanded="false" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
                     <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
                 </svg>
-                <!-- Red Dot -->
                 <span class="notif-badge"></span>
 
-                <!-- THE MISSING DROPDOWN MENU IS NOW ADDED HERE -->
                 <div id="notifDropdown" class="notif-dropdown">
                     <div class="notif-header">
                         <h3>Notifications</h3>
@@ -72,34 +65,26 @@
                     </div>
                     <a href="notifications.html" class="notif-see-all">See All</a>
                 </div>
-                <!-- END OF DROPDOWN -->
-
             </div>
-            <img src="https://i.pravatar.cc/150?img=11" alt="User Avatar" class="user-avatar">
+            <img src="https://i.pravatar.cc/150?img=11" alt="User avatar" class="user-avatar">
         </div>
     </header>
 
-    <!-- Main Pre-Order Content -->
     <main class="preorder-container">
-        
-        <!-- Back Button -->
         <a href="dashboard.html" class="back-dashboard-btn">
             &larr; Back to Dashboard
         </a>
 
-        <!-- List of Pre-ordered Items -->
         <div class="preorder-list">
-            
             <!-- Item 1 -->
-            <div class="preorder-card">
+            <div class="preorder-card" data-product-id="3">
                 <div class="preorder-image">
-                    <!-- Replace with your uniform image -->
                     <img src="https://via.placeholder.com/150/ffffff/000000?text=Female+Uniform" alt="Female Uniform">
                 </div>
                 <div class="preorder-info">
                     <h3>Female Uniform</h3>
                     <p class="category">Category: College</p>
-                    
+
                     <div class="preorder-details">
                         <div class="detail-row">
                             <span class="label">Price:</span>
@@ -107,11 +92,13 @@
                         </div>
                         <div class="detail-row">
                             <span class="label">Size:</span>
-                            <select class="small-select"><option>S</option><option>M</option><option>L</option></select>
+                            <select class="small-select" aria-label="Select size for Female Uniform">
+                                <option>S</option><option>M</option><option>L</option>
+                            </select>
                         </div>
                         <div class="detail-row">
                             <span class="label">Quantity:</span>
-                            <input type="number" value="1" min="1" max="10" class="small-input">
+                            <input type="number" value="1" min="1" max="10" class="small-input" aria-label="Quantity for Female Uniform">
                         </div>
                     </div>
 
@@ -123,14 +110,14 @@
             </div>
 
             <!-- Item 2 -->
-            <div class="preorder-card">
+            <div class="preorder-card" data-product-id="4">
                 <div class="preorder-image">
                     <img src="https://via.placeholder.com/150/1a2b5c/ffffff?text=Pants+Male" alt="Pants Male">
                 </div>
                 <div class="preorder-info">
                     <h3>Pants Male</h3>
                     <p class="category">Category: College</p>
-                    
+
                     <div class="preorder-details">
                         <div class="detail-row">
                             <span class="label">Price:</span>
@@ -138,11 +125,13 @@
                         </div>
                         <div class="detail-row">
                             <span class="label">Size:</span>
-                            <select class="small-select"><option>S</option><option>M</option><option>L</option></select>
+                            <select class="small-select" aria-label="Select size for Pants Male">
+                                <option>S</option><option>M</option><option>L</option>
+                            </select>
                         </div>
                         <div class="detail-row">
                             <span class="label">Quantity:</span>
-                            <input type="number" value="1" min="1" max="10" class="small-input">
+                            <input type="number" value="1" min="1" max="10" class="small-input" aria-label="Quantity for Pants Male">
                         </div>
                     </div>
 
@@ -152,33 +141,13 @@
                     </button>
                 </div>
             </div>
-
         </div>
 
-        <!-- Proceed Button -->
         <div class="proceed-container">
             <button class="proceed-btn">PROCEED TO PRE-ORDER CONFIRMATION</button>
         </div>
-
     </main>
 
-    <!-- Notification Script -->
-    <script>
-        const bellIcon = document.getElementById('bellIcon');
-        const notifDropdown = document.getElementById('notifDropdown');
-
-        if (bellIcon && notifDropdown) {
-            bellIcon.addEventListener('click', (e) => {
-                e.stopPropagation(); 
-                notifDropdown.style.display = notifDropdown.style.display === 'block' ? 'none' : 'block';
-            });
-
-            window.addEventListener('click', (e) => {
-                if (!notifDropdown.contains(e.target) && e.target !== bellIcon) {
-                    notifDropdown.style.display = 'none';
-                }
-            });
-        }
-    </script>
+    <script src="script.js"></script>
 </body>
 </html>
